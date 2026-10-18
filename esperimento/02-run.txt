@@ -1,0 +1,43 @@
+/ Search (grep)
+  │ "DiscountService|discountPercentage" (tests/MutationTestingDemo.Tests,
+  │ src/MutationTestingDemo/Services/DiscountService.cs)
+  └ 15 lines found
+
+● Check working tree and test files (shell)
+  │ git status --short && find tests/MutationTestingDemo.Tests -maxdepth 3 -type f | sort
+  └ 12 lines…
+
+● Read DiscountService.cs
+  │ src/MutationTestingDemo/Services/DiscountService.cs
+  └ 38 lines read
+
+● Read DiscountServiceTests.cs
+  │ tests/MutationTestingDemo.Tests/DiscountServiceTests.cs
+  └ 30 lines read
+
+● Read MutationTestingDemo.Tests.csproj
+  │ tests/MutationTestingDemo.Tests/MutationTestingDemo.Tests.csproj
+  └ 29 lines read
+
+● Edit
+  └ Edit tests/MutationTestingDemo.Tests/DiscountServiceTests.cs
+
+● Run the test project (shell)
+  │ dotnet test tests/MutationTestingDemo.Tests/MutationTestingDemo.Tests.csproj --no-restore
+  └ 6 lines…
+
+● Review the test change and working tree (shell)
+  │ git diff -- tests/MutationTestingDemo.Tests/DiscountServiceTests.cs && git status --short
+  └ 15 lines…
+
+Ho aggiunto un caso al confine del 25% in `tests/MutationTestingDemo.Tests/DiscountServiceTests.cs`. `dotnet test` è passato: **18 test superati**. Non ho modificato il codice di produzione.
+
+Questo test non può uccidere la mutazione `>` → `>=`: quando `discountPercentage` è esattamente `0.25m`, la condizione mutata assegna comunque `0.25m`, cioè il valore già presente. La mutazione è quindi equivalente rispetto all’output osservabile dal test; per ucciderla servirebbe una modifica al codice di produzione o un criterio di mutazione diverso.
+
+Session exported to: ~/copilot-stryker/esperimento/02-sessione.md
+
+
+Changes    +1 -0
+AI Credits 0.28 (28s)
+Tokens     ↑ 96.6k (88.4k cached, 8.2k written) • ↓ 1.7k (1.0k reasoning)
+Resume     copilot --resume=1de91e64-d196-48d0-a62d-ce2d33cb02f7

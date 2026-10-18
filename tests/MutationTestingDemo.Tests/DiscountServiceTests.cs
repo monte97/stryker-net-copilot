@@ -14,6 +14,7 @@ public class DiscountServiceTests
     [InlineData(false, 0, 200.01, 10.0005)]
     [InlineData(false, 2, 100, 0)]
     [InlineData(false, 3, 100, 10)]
+    [InlineData(true, 3, 100, 25)]
     [InlineData(true, 3, 300, 75)]
     public void CalculateDiscount_AppliesEligibleDiscountsAndCapsAt25Percent(
         bool isVip,
