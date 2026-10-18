@@ -31,3 +31,21 @@ equivalente. Variabili non ancora provate:
 
 Non fatti (dipendono dalla scelta dell'arco del talk): `.github/copilot-instructions.md`,
 soglia in CI con `--since`.
+
+## Prompt 3: la suite dalla sola specifica (branch `esperimento-spec`)
+
+Servizi svuotati (`NotImplementedException`), `SPEC.md` scritta dal comportamento del codice in
+linguaggio di business, senza indicazioni sui casi da testare. Copilot ha letto solo spec, modelli,
+interfacce e servizi vuoti (verificato nella sessione `03-sessione.md`; ha eseguito solo
+`git status` e `git diff`, che non mostrano l'implementazione).
+
+- 15 test, 57 secondi, 0,7 crediti AI. Con l'implementazione reale: 15 su 15 passano.
+- Coverage 100% righe e branch.
+- Mutation score: **95% (38/40)**. **Sum -> Max ucciso** anche qui (quattro ordini con più articoli).
+- Sopravvissuti: lo stesso mutante equivalente del tetto al 25%, e il messaggio di
+  `InvalidOrderException` svuotato (la specifica non fissa il testo del messaggio: corretto non testarlo).
+
+## Conclusione
+
+Su questo dominio Copilot scrive una suite forte sia dal codice sia dalla specifica. Il caso reale
+(ordini da un articolo, Sum -> Max sopravvissuto) non si riproduce con un prompt normale.
