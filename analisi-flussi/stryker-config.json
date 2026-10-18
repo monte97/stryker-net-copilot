@@ -1,0 +1,11 @@
+{
+  "stryker-config": {
+    "project": "TelemetryAnalytics.csproj",
+    "test-projects": ["tests/TelemetryAnalytics.Tests/TelemetryAnalytics.Tests.csproj"],
+    "solution": "TelemetryAnalytics.slnx",
+    "mutate": ["**/Services/*.cs"],
+    "reporters": ["html", "json", "cleartext"],
+    "mutation-level": "Standard",
+    "concurrency": 4
+  }
+}

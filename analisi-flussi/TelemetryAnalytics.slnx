@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TelemetryAnalytics/TelemetryAnalytics.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TelemetryAnalytics.Tests/TelemetryAnalytics.Tests.csproj" />
+  </Folder>
+</Solution>
