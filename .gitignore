@@ -19,3 +19,6 @@ StrykerOutput/
 ## OS
 .DS_Store
 Thumbs.db
+
+## Test results (generated)
+TestResults/

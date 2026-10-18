@@ -1,0 +1,123 @@
+2026-10-19 00:01
+● Check working tree changes (shell)
+  │ git status --short
+  └ 2 lines…
+
+/ Search (glob)
+  │ "**/*" in src/MutationTestingDemo/Services, tests/MutationTestingDemo.Tests
+  └ 122 files found
+
+● Read OrderService.cs
+  │ src/MutationTestingDemo/Services/OrderService.cs
+  └ 50 lines read
+
+● Read DiscountService.cs
+  │ src/MutationTestingDemo/Services/DiscountService.cs
+  └ 38 lines read
+
+● Read ShippingService.cs
+  │ src/MutationTestingDemo/Services/ShippingService.cs
+  └ 31 lines read
+
+● Read MutationTestingDemo.Tests.csproj
+  │ tests/MutationTestingDemo.Tests/MutationTestingDemo.Tests.csproj
+  └ 29 lines read
+
+● Read GlobalUsings.cs
+  │ tests/MutationTestingDemo.Tests/GlobalUsings.cs
+  └ 1 line read
+
+/ Search (glob)
+  │ "src/MutationTestingDemo/**/*.cs"
+  └ 12 files found
+
+● Read Order.cs
+  │ src/MutationTestingDemo/Models/Order.cs
+  └ 7 lines read
+
+● Read OrderItem.cs
+  │ src/MutationTestingDemo/Models/OrderItem.cs
+  └ 8 lines read
+
+● Read OrderResult.cs
+  │ src/MutationTestingDemo/Models/OrderResult.cs
+  └ 11 lines read
+
+● Read ShippingType.cs
+  │ src/MutationTestingDemo/Models/ShippingType.cs
+  └ 8 lines read
+
+● Read Customer.cs
+  │ src/MutationTestingDemo/Models/Customer.cs
+  └ 8 lines read
+
+● Read OrderStatus.cs
+  │ src/MutationTestingDemo/Models/OrderStatus.cs
+  └ 7 lines read
+
+/ Search (glob)
+  │ "tests/MutationTestingDemo.Tests/**/*.cs"
+  └ 1 file found
+
+● Read InvalidOrderException.cs
+  │ src/MutationTestingDemo/Exceptions/InvalidOrderException.cs
+  └ 6 lines read
+
+● Read IDiscountService.cs
+  │ src/MutationTestingDemo/Interfaces/IDiscountService.cs
+  └ 8 lines read
+
+● Read IShippingService.cs
+  │ src/MutationTestingDemo/Interfaces/IShippingService.cs
+  └ 8 lines read
+
+● Read MutationTestingDemo.csproj
+  │ src/MutationTestingDemo/MutationTestingDemo.csproj
+  └ 9 lines read
+
+● Edit
+  │ Create tests/MutationTestingDemo.Tests/DiscountServiceTests.cs
+  │ Create tests/MutationTestingDemo.Tests/ShippingServiceTests.cs
+  └ Create tests/MutationTestingDemo.Tests/OrderServiceTests.cs
+
+✗ Run unit test project (shell)
+  │ dotnet test tests/MutationTestingDemo.Tests/MutationTestingDemo.Tests.csproj --no-restore
+  └ /opt/homebrew/Cellar/dotnet/10.0.301/libexec/sdk/10.0.301/Sdks/Microsoft.NET.Sdk/targets/Microso
+    ft.PackageDependencyResolution.targets(266,5): error NETSDK1005: il file di risorse
+    '~
+    /copilot-stryker/tests/MutationTestingDemo.Tests/obj/project.assets.json' non contiene una
+    destinazione per 'net10.0'. Assicurarsi che il ripristino sia stato eseguito e che 'net10.0' sia
+    stato incluso negli elementi TargetFramework del progetto.
+    [~
+    /copilot-stryker/tests/MutationTestingDemo.Tests/MutationTestingDemo.Tests.csproj]
+    Failed with exit code 1
+
+● Restore, build, and run unit tests (shell)
+  │ dotnet test tests/MutationTestingDemo.Tests/MutationTestingDemo.Tests.csproj
+  └ 9 lines…
+
+● Verify test changes and whitespace (shell)
+  │ git status --short && git diff --check && git diff -- tests/MutationTestingDemo.Tests
+  └ 5 lines…
+
+● Measure unit test coverage (shell)
+  │ dotnet test tests/MutationTestingDemo.Tests/MutationTestingDemo.Tests.csproj --no-build
+  │ --collect:"XPlat Code Coverage"
+  └ 7 lines…
+
+● Read per-service coverage percentages (shell)
+  │ grep -o '<class name="MutationTestingDemo.Services[^"]*"[^>]*' tests/MutationTestingDemo.Tests/T
+  │ estResults/cd74faad-b21e-4f4b-af25-0c1c5156ca74/coverage.cobertura.xml
+  └ 3 lines…
+
+Aggiunti **17 test xUnit** per `OrderService`, `DiscountService` e `ShippingService`, inclusi i casi limite degli sconti e delle tariffe, gli ordini non validi e il calcolo degli importi e dello stato dell’ordine. La copertura misurata è **100% di righe e branch** per tutti e tre i servizi.
+
+`dotnet test` compila il progetto e passa: **17 test superati, 0 falliti**.
+
+Session exported to: ~/copilot-stryker/esperimento/01-sessione.md
+
+
+Changes    +182 -0
+AI Credits 0.71 (56s)
+Tokens     ↑ 210.1k (185.4k cached, 24.6k written) • ↓ 4.4k (1.1k reasoning)
+Resume     copilot --resume=b2c5ff36-a8f0-4e79-a105-2338508c4bae
