@@ -1,0 +1,58 @@
+/ Search (glob)
+  │ "**/*"
+  └ 159 files found
+
+● Read TelemetryAnalytics.Tests.csproj
+  │ tests/TelemetryAnalytics.Tests/TelemetryAnalytics.Tests.csproj
+  └ 25 lines read
+
+● Read MessageValidator.cs
+  │ src/TelemetryAnalytics/Services/MessageValidator.cs
+  └ 57 lines read
+
+● Read TelemetryMessage.cs
+  │ src/TelemetryAnalytics/Models/TelemetryMessage.cs
+  └ 28 lines read
+
+/ Search (grep)
+  │ "MessageValidator|\[Fact\]|\[Theory\]" in *.cs (tests/TelemetryAnalytics.Tests)
+  └ No matches found
+
+● Check existing worktree changes (shell)
+  │ git status --short
+  └ 2 lines…
+
+/ Search (glob)
+  │ "tests/TelemetryAnalytics.Tests/**/*.cs"
+  └ No matches found
+
+● Read Results.cs
+  │ src/TelemetryAnalytics/Models/Results.cs
+  └ 55 lines read
+
+● Edit
+  └ Create tests/TelemetryAnalytics.Tests/Services/MessageValidatorTests.cs
+
+● Run TelemetryAnalytics unit tests (shell)
+  │ dotnet test tests/TelemetryAnalytics.Tests/TelemetryAnalytics.Tests.csproj
+  └ 8 lines…
+
+● Check patch formatting and changed files (shell)
+  │ git diff --check && git status --short
+  └ 3 lines…
+
+● Run tests from solution root (shell)
+  │ dotnet test
+  └ 8 lines…
+
+Aggiunti 28 test unitari xUnit per `MessageValidator`, coprendo campi obbligatori, skew temporale, letture assenti o nulle, limiti di energia/potenza e temperatura, unità diverse da Celsius e messaggi con più errori.
+
+`dotnet test` compila e passa: **28 superati, 0 falliti**.
+
+Session exported to: ~/copilot-stryker/analisi-flussi/esperimento/04-01-MessageValidator-sessione.md
+
+
+Changes    +228 -0
+AI Credits 0.47 (40s)
+Tokens     ↑ 154.5k (141.2k cached, 13.3k written) • ↓ 3.3k (676 reasoning)
+Resume     copilot --resume=b1689ce2-13c8-4df2-84c8-295b97dac74b
