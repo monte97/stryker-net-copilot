@@ -6,26 +6,26 @@ GROUP_ID := $(shell id -g)
 build: ## Build Docker image
 	docker compose build
 
-test: ## Esegue i test
+test: build ## Esegue i test
 	docker compose run --rm demo -c "dotnet test --verbosity normal"
 
-test-order: ## Esegue solo OrderServiceTests
+test-order: build ## Esegue solo OrderServiceTests
 	docker compose run --rm demo -c "dotnet test --filter 'FullyQualifiedName~OrderServiceTests' --verbosity normal"
 
-test-discount: ## Esegue solo DiscountServiceTests
+test-discount: build ## Esegue solo DiscountServiceTests
 	docker compose run --rm demo -c "dotnet test --filter 'FullyQualifiedName~DiscountServiceTests' --verbosity normal"
 
-test-shipping: ## Esegue solo ShippingServiceTests
+test-shipping: build ## Esegue solo ShippingServiceTests
 	docker compose run --rm demo -c "dotnet test --filter 'FullyQualifiedName~ShippingServiceTests' --verbosity normal"
 
-stryker: ## Mutation testing con Stryker.NET
+stryker: build ## Mutation testing con Stryker.NET
 	mkdir -p reports
 	docker compose run --rm demo -c "\
 		cd tests/MutationTestingDemo.Tests && \
 		dotnet stryker -f ../../stryker-config.json -O ../../reports && \
 		chown -R $(USER_ID):$(GROUP_ID) ../../reports"
 
-coverage: ## Genera report HTML di code coverage
+coverage: build ## Genera report HTML di code coverage
 	mkdir -p reports/coverage
 	docker compose run --rm demo -c "\
 		dotnet test \
@@ -35,7 +35,7 @@ coverage: ## Genera report HTML di code coverage
 		reportgenerator \
 			-reports:/app/reports/coverage/raw/*/coverage.cobertura.xml \
 			-targetdir:/app/reports/coverage/html \
-			-reporttypes:Html && \
+			-reporttypes:'Html;TextSummary' && \
 		chown -R $(USER_ID):$(GROUP_ID) /app/reports/coverage"
 
 all: build stryker coverage ## Build + mutation testing + code coverage in un colpo solo
