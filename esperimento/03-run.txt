@@ -1,0 +1,175 @@
+/ Search (grep)
+  │ "class (OrderService|DiscountService|ShippingService)|NotImplementedException|OrderService|Disco
+  │ untService|ShippingService" in *.cs
+  └ 11 lines found
+
+/ Search (glob)
+  │ "**/*"
+  └ 215 files found
+
+● Check worktree changes (shell)
+  │ git status --short
+  └ 2 lines…
+
+● Read ShippingService.cs
+  │ src/MutationTestingDemo/Services/ShippingService.cs
+  └ 12 lines read
+
+● Read OrderService.cs
+  │ src/MutationTestingDemo/Services/OrderService.cs
+  └ 22 lines read
+
+● Read SPEC.md
+  └ 32 lines read
+
+● Read MutationTestingDemo.Tests.csproj
+  │ tests/MutationTestingDemo.Tests/MutationTestingDemo.Tests.csproj
+  └ 29 lines read
+
+/ Search (glob)
+  │ "tests/MutationTestingDemo.Tests/**/*.cs"
+  └ 1 file found
+
+✗ Read DiscountService.cs
+  │ ~/copilot-stryk
+  │ er/src/MutationTestingDemo/Services/DiscountService.cs
+  └ Permission denied because no interactive user response was available. Retry in an interactive
+    session so the user can approve it, or try an alternative that does not require this permission.
+  Approval check
+    └ ✗ Denied, no one to approve
+
+● Read DiscountService.cs
+  │ src/MutationTestingDemo/Services/DiscountService.cs
+  └ 12 lines read
+
+● Read Customer.cs
+  │ src/MutationTestingDemo/Models/Customer.cs
+  └ 8 lines read
+
+✗ Read GlobalUsings.cs
+  │ ~/copilot-stryk
+  │ er/tests/MutationTestingDemo.Tests/GlobalUsings.cs
+  └ Permission denied because no interactive user response was available. Retry in an interactive
+    session so the user can approve it, or try an alternative that does not require this permission.
+  Approval check
+    └ ✗ Denied, no one to approve
+
+✗ Read Order.cs
+  │ ~/copilot-stryk
+  │ er/src/MutationTestingDemo/Models/Order.cs
+  └ Permission denied because no interactive user response was available. Retry in an interactive
+    session so the user can approve it, or try an alternative that does not require this permission.
+  Approval check
+    └ ✗ Denied, no one to approve
+
+✗ Read ShippingType.cs
+  │ ~/copilot-stryk
+  │ er/src/MutationTestingDemo/Models/ShippingType.cs
+  └ Permission denied because no interactive user response was available. Retry in an interactive
+    session so the user can approve it, or try an alternative that does not require this permission.
+  Approval check
+    └ ✗ Denied, no one to approve
+
+✗ Read OrderResult.cs
+  │ ~/copilot-stryk
+  │ er/src/MutationTestingDemo/Models/OrderResult.cs
+  └ Permission denied because no interactive user response was available. Retry in an interactive
+    session so the user can approve it, or try an alternative that does not require this permission.
+  Approval check
+    └ ✗ Denied, no one to approve
+
+✗ Read OrderStatus.cs
+  │ ~/copilot-stryk
+  │ er/src/MutationTestingDemo/Models/OrderStatus.cs
+  └ Permission denied because no interactive user response was available. Retry in an interactive
+    session so the user can approve it, or try an alternative that does not require this permission.
+  Approval check
+    └ ✗ Denied, no one to approve
+
+✗ Read IDiscountService.cs
+  │ ~/copilot-stryk
+  │ er/src/MutationTestingDemo/Interfaces/IDiscountService.cs
+  └ Permission denied because no interactive user response was available. Retry in an interactive
+    session so the user can approve it, or try an alternative that does not require this permission.
+  Approval check
+    └ ✗ Denied, no one to approve
+
+✗ Read OrderItem.cs
+  │ ~/copilot-stryk
+  │ er/src/MutationTestingDemo/Models/OrderItem.cs
+  └ Permission denied because no interactive user response was available. Retry in an interactive
+    session so the user can approve it, or try an alternative that does not require this permission.
+  Approval check
+    └ ✗ Denied, no one to approve
+
+✗ Read IShippingService.cs
+  │ ~/copilot-stryk
+  │ er/src/MutationTestingDemo/Interfaces/IShippingService.cs
+  └ Permission denied because no interactive user response was available. Retry in an interactive
+    session so the user can approve it, or try an alternative that does not require this permission.
+  Approval check
+    └ ✗ Denied, no one to approve
+
+● Read OrderItem.cs
+  │ src/MutationTestingDemo/Models/OrderItem.cs
+  └ 8 lines read
+
+● Read GlobalUsings.cs
+  │ tests/MutationTestingDemo.Tests/GlobalUsings.cs
+  └ 1 line read
+
+● Read OrderResult.cs
+  │ src/MutationTestingDemo/Models/OrderResult.cs
+  └ 11 lines read
+
+● Read Order.cs
+  │ src/MutationTestingDemo/Models/Order.cs
+  └ 7 lines read
+
+● Read OrderStatus.cs
+  │ src/MutationTestingDemo/Models/OrderStatus.cs
+  └ 7 lines read
+
+● Read ShippingType.cs
+  │ src/MutationTestingDemo/Models/ShippingType.cs
+  └ 8 lines read
+
+● Read InvalidOrderException.cs
+  │ src/MutationTestingDemo/Exceptions/InvalidOrderException.cs
+  └ 6 lines read
+
+● Read IDiscountService.cs
+  │ src/MutationTestingDemo/Interfaces/IDiscountService.cs
+  └ 8 lines read
+
+● Read IShippingService.cs
+  │ src/MutationTestingDemo/Interfaces/IShippingService.cs
+  └ 8 lines read
+
+● Edit
+  │ Create tests/MutationTestingDemo.Tests/DiscountServiceTests.cs
+  │ Create tests/MutationTestingDemo.Tests/ShippingServiceTests.cs
+  └ Create tests/MutationTestingDemo.Tests/OrderServiceTests.cs
+
+● Edit
+  └ Edit tests/MutationTestingDemo.Tests/DiscountServiceTests.cs
+
+● Build unit test project (shell)
+  │ dotnet build tests/MutationTestingDemo.Tests/MutationTestingDemo.Tests.csproj --no-restore
+  └ 8 lines…
+
+● Check whitespace and changed test files (shell)
+  │ git diff --check && git status --short && git diff --stat -- tests/MutationTestingDemo.Tests
+  └ 5 lines…
+
+Aggiunti test xUnit per `OrderService`, `DiscountService` e `ShippingService`, coprendo calcoli, soglie, limite massimo dello sconto, spedizione e stati dell’ordine, oltre ai casi di ordine senza articoli.
+
+`dotnet build tests/MutationTestingDemo.Tests/MutationTestingDemo.Tests.csproj --no-restore` termina correttamente: **0 errori e 0 avvisi**. Non ho modificato l’implementazione dei servizi.
+
+Session exported to: ~/copilot-stryker/esperimento/03-sessione.md
+
+
+Changes    +235 -1
+AI Credits 0.7 (57s)
+Tokens     ↑ 200.2k (183.0k cached, 17.1k written) • ↓ 6.1k (2.0k reasoning)
+Resume     copilot --resume=6440fea5-46b3-40c4-b5fe-e777380e6123
