@@ -13,8 +13,11 @@
   - DeviceWindowAggregator riga 34, `>` -> `>=` sul massimo della temperatura: a parità di
     valore si riassegna lo stesso numero;
   - WindowAssigner riga 35, `>` -> `>=` sull'avanzamento del watermark: stesso motivo.
-- La somma su più letture dello stesso messaggio (l'analogo di Sum -> Max) è testata:
-  i test dell'aggregatore costruiscono messaggi con più letture.
+- La somma dell'energia è testata su più messaggi, ma **nessun test ha due letture di energia
+  nello stesso messaggio**: ogni messaggio ha al massimo una lettura per metrica. Con questa
+  implementazione (un ciclo con `+=`) Stryker non genera un mutante che lo riveli, quindi il
+  punteggio resta alto. È lo stesso tipo di dato che mancava nel caso reale (una lettura per
+  messaggio): qui non fa danni solo perché il codice non ha un `Sum` da sbagliare.
 
 ## Ipotesi del caso reale, verificate qui
 
@@ -41,6 +44,8 @@ casi che nessuno ha pensato. Il 98,84% non dice niente su quel giorno.
 ## Conclusione
 
 Con un prompt normale, nel 2026 Copilot scrive suite che il mutation testing promuove, anche in
-un dominio di flussi Kafka e a lotti. Il caso reale non si riproduce. Il valore di Stryker si
+un dominio di flussi Kafka e a lotti. Il caso reale non si riproduce come bug, ma la sua forma sì:
+la suite non contiene mai un messaggio con due letture della stessa metrica, e il punteggio non lo
+dice perché nessun mutante tocca quel caso. Il valore di Stryker si
 sposta: da strumento per smascherare l'assistente a misura per decidere quanto fidarsi, con il
 limite dichiarato dei comportamenti che il codice non ha.
