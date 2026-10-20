@@ -1,0 +1,11 @@
+{
+  "stryker-config": {
+    "project": "FlussiEnergia.csproj",
+    "test-projects": ["tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj"],
+    "solution": "FlussiEnergia.slnx",
+    "mutate": ["**/Services/*.cs"],
+    "reporters": ["html", "json", "cleartext"],
+    "mutation-level": "Standard",
+    "concurrency": 4
+  }
+}
