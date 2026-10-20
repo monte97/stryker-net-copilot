@@ -20,7 +20,7 @@ Complicazioni rispetto all'esperimento 4 (decise il 20/10, prima di qualunque te
 
 Condizioni, uguali all'esperimento 4:
 
-- Dominio: `src/FlussiEnergia`, scritto, controllato a mano con uno script esterno al repo e
+- Dominio: `src/FlussiEnergia`, scritto, controllato a mano con uno script tenuto fuori dal repo fino alla fine dei lotti (ora `05-controllo-dominio.cs`) e
   salvato in un commit prima di qualunque test generato, poi non più modificato.
 - Agente: GitHub Copilot CLI 1.0.98, piano Free, modello predefinito. Una sessione nuova per ogni
   componente, senza memoria tra le sessioni. I test dei lotti precedenti restano nel progetto.
