@@ -1,0 +1,72 @@
+● Read RowMapper.cs
+  │ src/FlussiEnergia/Services/RowMapper.cs
+  └ 65 lines read
+
+/ Search (glob)
+  │ "tests/**/*.csproj"
+  └ 1 file found
+
+/ Search (glob)
+  │ "tests/FlussiEnergia.Tests/**/*"
+  └ 124 files found
+
+✗ Read WindowRow.cs
+  │ src/FlussiEnergia/Models/WindowRow.cs
+  └ Path does not exist
+
+✗ Read WindowAggregate.cs
+  │ src/FlussiEnergia/Models/WindowAggregate.cs
+  └ Path does not exist
+
+● Read FlussiEnergia.Tests.csproj
+  │ tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj
+  └ 25 lines read
+
+● Read WindowCalcTests.cs
+  │ tests/FlussiEnergia.Tests/WindowCalcTests.cs
+  └ 219 lines read
+
+● Check existing worktree changes (shell)
+  │ git status --short
+  └ 3 lines…
+
+/ Search (glob)
+  │ "src/FlussiEnergia/Models/*.cs"
+  └ 2 files found
+
+/ Search (grep)
+  │ "(class|record) (WindowAggregate|WindowRow)|WindowAggregate|WindowRow" in *.cs
+  │ (src/FlussiEnergia)
+  └ 15 lines found
+
+● Read Results.cs
+  │ src/FlussiEnergia/Models/Results.cs
+  └ 88 lines read
+
+● Edit
+  └ Create tests/FlussiEnergia.Tests/RowMapperTests.cs
+
+● Run FlussiEnergia unit tests (shell)
+  │ dotnet test tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj --no-restore
+  └ 6 lines…
+
+● Check test change formatting and worktree (shell)
+  │ git diff --check && git status --short && git diff --
+  │ tests/FlussiEnergia.Tests/RowMapperTests.cs
+  └ 4 lines…
+
+● Run full test project with restore (shell)
+  │ dotnet test tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj
+  └ 8 lines…
+
+Aggiunti **7 test unitari** per `RowMapper`, che coprono conversione in UTC, arrotondamenti, valori opzionali, merge delle righe duplicate, gestione dei null e ordinamento dei risultati.
+
+`dotnet test tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj` compila e passa: **117 test superati, 0 falliti**.
+
+Session exported to: ~/copilot-stryker/analisi-legacy/esperimento/05-07-RowMapper-sessione.md
+
+
+Changes    +171 -0
+AI Credits 0.62 (55s)
+Tokens     ↑ 175.7k (158.0k cached, 17.6k written) • ↓ 4.9k (1.9k reasoning)
+Resume     copilot --resume=a67df2b3-9f88-40e6-b011-28b7ea19aac1
