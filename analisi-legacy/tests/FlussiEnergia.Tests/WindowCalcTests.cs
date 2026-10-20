@@ -77,6 +77,48 @@ public class WindowCalcTests
     }
 
     [Fact]
+    public void Add_UsesMaximumAndMinimumAcrossMultipleReadingsInOneMessage()
+    {
+        var calc = new WindowCalc();
+
+        Assert.True(calc.Add(Enriched(
+            "2026-03-01T10:01:00Z",
+            Read(Metric.Temperature, 18m, "C"),
+            Read(Metric.Temperature, 31m, "C"),
+            Read(Metric.Power, 2m, "kW"),
+            Read(Metric.Power, 7m, "kW"),
+            Read(Metric.Voltage, 210m, "V"),
+            Read(Metric.Voltage, 245m, "V"))));
+
+        var result = Assert.Single(calc.Snapshot());
+
+        Assert.Equal(31m, result.MaxTempC);
+        Assert.Equal(9m, result.PowerSumKw);
+        Assert.Equal(2, result.PowerCount);
+        Assert.Equal(210m, result.MinVoltageV);
+    }
+
+    [Fact]
+    public void Add_PreservesTemperatureMaximumAndVoltageMinimumAcrossMessages()
+    {
+        var calc = new WindowCalc();
+
+        Assert.True(calc.Add(Enriched(
+            "2026-03-01T10:01:00Z",
+            Read(Metric.Temperature, 31m, "C"),
+            Read(Metric.Voltage, 210m, "V"))));
+        Assert.True(calc.Add(Enriched(
+            "2026-03-01T10:02:00Z",
+            Read(Metric.Temperature, 18m, "C"),
+            Read(Metric.Voltage, 245m, "V"))));
+
+        var result = Assert.Single(calc.Snapshot());
+
+        Assert.Equal(31m, result.MaxTempC);
+        Assert.Equal(210m, result.MinVoltageV);
+    }
+
+    [Fact]
     public void Add_SeparatesDevicesAndWindowsAndOnlyCountsMessagesWithUsableReadings()
     {
         var calc = new WindowCalc();
@@ -187,6 +229,28 @@ public class WindowCalcTests
         Assert.Equal(3m, remaining.EnergyKwh);
         Assert.Single(calc.Drain(DateTimeOffset.Parse("2026-03-01T10:30:00Z")));
         Assert.Empty(calc.Snapshot());
+    }
+
+    [Fact]
+    public void Drain_OrdersDifferentWindowStartsChronologically()
+    {
+        var calc = new WindowCalc();
+        calc.Add(Enriched(
+            "2026-03-01T10:16:00Z",
+            Read(Metric.Energy, 2m, "kWh")));
+        calc.Add(Enriched(
+            "2026-03-01T10:01:00Z",
+            Read(Metric.Energy, 1m, "kWh")));
+
+        var drained = calc.Drain(DateTimeOffset.Parse("2026-03-01T10:30:00Z"));
+
+        Assert.Equal(
+            new[]
+            {
+                DateTimeOffset.Parse("2026-03-01T10:00:00Z"),
+                DateTimeOffset.Parse("2026-03-01T10:15:00Z")
+            },
+            drained.Select(window => window.WindowStart));
     }
 
     private static EnrichedMessage Enriched(

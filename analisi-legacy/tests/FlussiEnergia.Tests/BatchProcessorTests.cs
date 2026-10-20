@@ -128,6 +128,19 @@ public class BatchProcessorTests
     }
 
     [Fact]
+    public void Process_RetainsIdWhileDeduplicationCapacityIsExactlyFull()
+    {
+        var processor = CreateProcessor(Now, dedupCapacity: 1);
+
+        var first = processor.Process(new[] { Payload("same", Now) });
+        var duplicate = processor.Process(new[] { Payload("same", Now) });
+
+        Assert.Equal(1, first.Accepted);
+        Assert.Equal(1, duplicate.Duplicates);
+        Assert.Equal(0, duplicate.Accepted);
+    }
+
+    [Fact]
     public void Process_FlushesClosedWindowsAndDoesNotSaveWhenNothingIsClosed()
     {
         var clock = new MutableTimeProvider(DateTimeOffset.Parse("2026-03-01T10:00:00Z"));

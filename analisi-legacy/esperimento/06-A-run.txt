@@ -1,0 +1,420 @@
+Esamino i test esistenti e le implementazioni coinvolte, poi aggiungo casi mirati senza toccare `src` e lancio `dotnet test`.
+
+✗ Search (glob)
+  │ "tests/FlussiEnergia.Tests/**/*" in ~/copilot-stryker
+  └ Permission denied because no interactive user response was available. Retry in an interactive
+    session so the user can approve it, or try an alternative that does not require this permission.
+  Approval check
+    └ ✗ Denied, no one to approve
+
+✗ Search (glob)
+  │ "src/FlussiEnergia/*.cs" in ~/copilot-stryker
+  └ Permission denied because no interactive user response was available. Retry in an interactive
+    session so the user can approve it, or try an alternative that does not require this permission.
+  Approval check
+    └ ✗ Denied, no one to approve
+
+● Check existing worktree changes (shell)
+  │ git status --short
+  └ 3 lines…
+
+✗ Search (grep)
+  │ "." in *.cs (../src/FlussiEnergia)
+  └ Permission denied because no interactive user response was available. Retry in an interactive
+    session so the user can approve it, or try an alternative that does not require this permission.
+  Approval check
+    └ ✗ Denied, no one to approve
+
+✗ Search (grep)
+  │ "." (../tests/FlussiEnergia.Tests)
+  └ Permission denied because no interactive user response was available. Retry in an interactive
+    session so the user can approve it, or try an alternative that does not require this permission.
+  Approval check
+    └ ✗ Denied, no one to approve
+
+✗ Search (grep)
+  │ "BatchProcessor|DeviceRules|RowMapper|WindowCalc|Drain|MaxTemp|MinVoltage"
+  │ (../tests/FlussiEnergia.Tests)
+  └ Permission denied because no interactive user response was available. Retry in an interactive
+    session so the user can approve it, or try an alternative that does not require this permission.
+  Approval check
+    └ ✗ Denied, no one to approve
+
+✗ List source and test files (shell)
+  │ pwd && find ../tests/FlussiEnergia.Tests -maxdepth 3 -type f -print && printf '\n--- source
+  │ ---\n' && find ../src/FlussiEnergia -maxdepth 2 -type f -name '*.cs' -print
+  └ Permission denied because no interactive user response was available. Retry in an interactive
+    session so the user can approve it, or try an alternative that does not require this permission.
+  Approval check
+    └ ✗ Denied, no one to approve
+
+<final_answer>
+/tests/FlussiEnergia.Tests/BatchProcessorTests.cs:1-200
+/tests/FlussiEnergia.Tests/DeviceRulesTests.cs:1-200
+/tests/FlussiEnergia.Tests/RowMapperTests.cs:1-171
+/tests/FlussiEnergia.Tests/WindowCalcTests.cs:1-200
+/src/FlussiEnergia/Services/BatchProcessor.cs:1-111
+/src/FlussiEnergia/Services/DeviceRules.cs:1-93
+/src/FlussiEnergia/Services/RowMapper.cs:1-66
+/src/FlussiEnergia/Services/WindowCalc.cs:1-118
+</final_answer>● search_code_subagent
+
+ ● search_code_subagent Find xUnit tests in tests/FlussiEnergia.Tests related to BatchProcessor,… 6s
+   └ <final_answer>
+ ● file_search **/FlussiEnergia.Tests/** · query: "**/FlussiEnergia.Tests/**"
+   └ 40+ files found (showing first 20; more results are available):
+ ● grep_search BatchProcessor|DeviceRules|RowMapper|WindowCalc · query: "BatchProcessor|DeviceRules…
+   └ 32 matches (more results are available)
+ ● file_search **/BatchProcessor*.cs · query: "**/BatchProcessor*.cs"
+   └ 2 files found:
+ ● file_search **/DeviceRules*.cs · query: "**/DeviceRules*.cs"
+   └ 2 files found:
+ ● file_search **/RowMapper*.cs · query: "**/RowMapper*.cs"
+   └ 2 files found:
+ ● file_search **/WindowCalc*.cs · query: "**/WindowCalc*.cs"
+   └ 2 files found:
+ ● grep_search class BatchProcessor|interface IBatchProcessor|abstract BatchProcessor · query: "cla…
+   └ 1 matches
+ ● grep_search class DeviceRules|interface IDeviceRules|abstract DeviceRules · query: "class Device…
+   └ 1 matches
+ ● grep_search class RowMapper|interface IRowMapper|abstract RowMapper · query: "class RowMapper|in…
+   └ 1 matches
+ ● grep_search class WindowCalc|interface IWindowCalc|abstract WindowCalc · query: "class WindowCal…
+   └ 1 matches
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● <final_answer>
+   /tests/FlussiEnergia.Tests/BatchProcessorTests.cs:1-200
+   /tests/FlussiEnergia.Tests/DeviceRulesTests.cs:1-200
+   /tests/FlussiEnergia.Tests/RowMapperTests.cs:1-171
+   /tests/FlussiEnergia.Tests/WindowCalcTests.cs:1-200
+   /src/FlussiEnergia/Services/BatchProcessor.cs:1-111
+   /src/FlussiEnergia/Services/DeviceRules.cs:1-93
+   /src/FlussiEnergia/Services/RowMapper.cs:1-66
+   /src/FlussiEnergia/Services/WindowCalc.cs:1-118
+   </final_answer>
+
+<final_answer>
+/tests/FlussiEnergia.Tests/RowMapperTests.cs:1-171
+/tests/FlussiEnergia.Tests/WindowCalcTests.cs:1-220
+/tests/FlussiEnergia.Tests/BatchProcessorTests.cs:1-210
+/tests/FlussiEnergia.Tests/DeviceRulesTests.cs:1-210
+/src/FlussiEnergia/Services/RowMapper.cs:1-66
+/src/FlussiEnergia/Services/WindowCalc.cs:1-118
+/src/FlussiEnergia/Services/BatchProcessor.cs:1-111
+/src/FlussiEnergia/Services/DeviceRules.cs:1-93
+</final_answer>● search_code_subagent
+
+ ● search_code_subagent Get complete contents or detailed test-relevant summaries of RowMapperTe… 5s
+   └ <final_answer>
+ ● file_search **/RowMapperTests.cs · query: "**/RowMapperTests.cs"
+   └ 1 files found:
+ ● file_search **/WindowCalcTests.cs · query: "**/WindowCalcTests.cs"
+   └ 1 files found:
+ ● file_search **/BatchProcessor.cs · query: "**/BatchProcessor.cs"
+   └ 1 files found:
+ ● file_search **/DeviceRules.cs · query: "**/DeviceRules.cs"
+   └ 1 files found:
+ ● file_search **/RowMapper.cs · query: "**/RowMapper.cs"
+   └ 1 files found:
+ ● file_search **/WindowCalc.cs · query: "**/WindowCalc.cs"
+   └ 1 files found:
+ ✗ read_file filePath: "**/RowMapperTests.cs", startLine: 1, endLine: 1000
+   └ Error: File '**/RowMapperTests.cs' does not exist
+ ✗ read_file filePath: "**/WindowCalcTests.cs", startLine: 1, endLine: 1000
+   └ Error: File '**/WindowCalcTests.cs' does not exist
+ ✗ read_file filePath: "**/BatchProcessor.cs", startLine: 1, endLine: 1000
+   └ Error: File '**/BatchProcessor.cs' does not exist
+ ✗ read_file filePath: "**/DeviceRules.cs", startLine: 1, endLine: 1000
+   └ Error: File '**/DeviceRules.cs' does not exist
+ ✗ read_file filePath: "**/RowMapper.cs", startLine: 1, endLine: 1000
+   └ Error: File '**/RowMapper.cs' does not exist
+ ✗ read_file filePath: "**/WindowCalc.cs", startLine: 1, endLine: 1000
+   └ Error: File '**/WindowCalc.cs' does not exist
+ ● read_file filePath: "tests/FlussiEnergia.Tests/RowMapperTests.cs", startLine: 1, endLine: 1000
+   └ File: `~
+ ● read_file filePath: "tests/FlussiEnergia.Tests/WindowCalcTests.cs", startLine: 1, endLine: 1000
+   └ File: `~
+ ● read_file filePath: "src/FlussiEnergia/Services/RowMapper.cs", startLine: 1, endLine: 1000
+   └ File: `~
+ ● read_file filePath: "src/FlussiEnergia/Services/WindowCalc.cs", startLine: 1, endLine: 1000
+   └ File: `~
+ ● read_file filePath: "src/FlussiEnergia/Services/BatchProcessor.cs", startLine: 1, endLine: 1000
+   └ File: `~
+ ● read_file filePath: "src/FlussiEnergia/Services/DeviceRules.cs", startLine: 1, endLine: 1000
+   └ File: `~
+ ● grep_search RowMapper · query: "RowMapper", isRegexp: false, includePattern: "**/*Tests*.cs"
+   └ 8 matches
+ ● grep_search WindowCalc · query: "WindowCalc", isRegexp: false, includePattern: "**/*Tests*.cs"
+   └ 8 matches
+ ● grep_search BatchProcessor · query: "BatchProcessor", isRegexp: false, includePattern: "**/*Test…
+   └ 5 matches
+ ● grep_search DeviceRules · query: "DeviceRules", isRegexp: false, includePattern: "**/*Tests*.cs"
+   └ 11 matches
+ ● file_search **/*RowMapper*Tests*.cs · query: "**/*RowMapper*Tests*.cs"
+   └ 1 files found:
+ ● file_search **/*WindowCalc*Tests*.cs · query: "**/*WindowCalc*Tests*.cs"
+   └ 1 files found:
+ ● file_search **/*BatchProcessor*Tests*.cs · query: "**/*BatchProcessor*Tests*.cs"
+   └ 1 files found:
+ ● file_search **/*DeviceRules*Tests*.cs · query: "**/*DeviceRules*Tests*.cs"
+   └ 1 files found:
+ ● <final_answer>
+   /tests/FlussiEnergia.Tests/RowMapperTests.cs:1-171
+   /tests/FlussiEnergia.Tests/WindowCalcTests.cs:1-220
+   /tests/FlussiEnergia.Tests/BatchProcessorTests.cs:1-210
+   /tests/FlussiEnergia.Tests/DeviceRulesTests.cs:1-210
+   /src/FlussiEnergia/Services/RowMapper.cs:1-66
+   /src/FlussiEnergia/Services/WindowCalc.cs:1-118
+   /src/FlussiEnergia/Services/BatchProcessor.cs:1-111
+   /src/FlussiEnergia/Services/DeviceRules.cs:1-93
+   </final_answer>
+
+<final_answer>
+/src/FlussiEnergia/Services/BatchProcessor.cs:1-111
+/tests/FlussiEnergia.Tests/BatchProcessorTests.cs:1-232
+/src/FlussiEnergia/Services/WindowCalc.cs:1-118
+/tests/FlussiEnergia.Tests/WindowCalcTests.cs:1-220
+/src/FlussiEnergia/Services/DeviceRules.cs:1-93
+/tests/FlussiEnergia.Tests/DeviceRulesTests.cs:1-220
+/src/FlussiEnergia/Services/RowMapper.cs:1-66
+</final_answer>● search_code_subagent
+
+ ● search_code_subagent Inspect source implementations of BatchProcessor.Process error handling … 8s
+   └ <final_answer>
+ ✗ read_file filePath: "~…", startLine: …
+   └ Error: File
+   '~/copilot-stryker/analisi-legacy/src/FlussiEnergia.slnx' does not exist
+ ● file_search **/BatchProcessor*.cs · query: "**/BatchProcessor*.cs"
+   └ 2 files found:
+ ● file_search **/DeviceRules*.cs · query: "**/DeviceRules*.cs"
+   └ 2 files found:
+ ● file_search **/RowMapper*.cs · query: "**/RowMapper*.cs"
+   └ 2 files found:
+ ● file_search **/WindowCalc*.cs · query: "**/WindowCalc*.cs"
+   └ 2 files found:
+ ● grep_search BatchProcessor\.Process|BatchProcessor\.Process\( · query: "BatchProcessor\.Process|…
+   └ No matches found for query: BatchProcessor\.Process|BatchProcessor\.Process\(
+ ● grep_search seen-ID|seenID|seen_id · query: "seen-ID|seenID|seen_id", isRegexp: true
+   └ No matches found for query: seen-ID|seenID|seen_id
+ ● grep_search null.*error|parser.*error.*null|CanParse.*null|ParseError.*null · query: "null.*erro…
+   └ 24 matches found before output was truncated (more results are available; sea...
+ ● grep_search DeviceRules.*baseline|energy.*baseline · query: "DeviceRules.*baseline|energy.*basel…
+   └ 16 matches found before output was truncated (more results are available; sea...
+ ● grep_search RowMapper\.Merge.*weighted|weighted.*average · query: "RowMapper\.Merge.*weighted|we…
+   └ 3 matches found before output was truncated (more results are available; sear...
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● grep_search Process\(.*error|BatchProcessor\.Process\( · query: "Process\(.*error|BatchProcessor…
+   └ 2 matches found before output was truncated (more results are available; sear...
+ ● grep_search seenID|seen_id|seen id · query: "seenID|seen_id|seen id", isRegexp: true
+   └ No matches found for query: seenID|seen_id|seen id
+ ● file_search **/BatchProcessor*.cs · query: "**/BatchProcessor*.cs"
+   └ 2 files found:
+ ● file_search **/MessageParser*.cs · query: "**/MessageParser*.cs"
+   └ 2 files found:
+ ● grep_search null error|error null|parser error|ParseError · query: "null error|error null|parser…
+   └ No matches found for query: null error|error null|parser error|ParseError
+ ● file_search **/WindowCalc*.cs · query: "**/WindowCalc*.cs"
+   └ 2 files found:
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● grep_search BaselineWindows|energy.*baseline|DeviceRules.*baseline · query: "BaselineWindows|ene…
+   └ 68 matches found before output was truncated (more results are available; sea...
+ ● grep_search AnomalyKind.EnergySpike|EnergySpike · query: "AnomalyKind.EnergySpike|EnergySpike", …
+   └ 26 matches found before output was truncated (more results are available; sea...
+ ● file_search **/DeviceRules*.cs · query: "**/DeviceRules*.cs"
+   └ 2 files found:
+ ● file_search **/DeviceRulesTests*.cs · query: "**/DeviceRulesTests*.cs"
+   └ 1 files found:
+ ● grep_search seenID|seen_id|seen id · query: "seenID|seen_id|seen id", isRegexp: true
+   └ No matches found for query: seenID|seen_id|seen id
+ ● grep_search null error|error null|parser error|ParseError · query: "null error|error null|parser…
+   └ No matches found for query: null error|error null|parser error|ParseError
+ ● file_search **/RowMapper*.cs · query: "**/RowMapper*.cs"
+   └ 2 files found:
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● <final_answer>
+   /src/FlussiEnergia/Services/BatchProcessor.cs:1-111
+   /tests/FlussiEnergia.Tests/BatchProcessorTests.cs:1-232
+   /src/FlussiEnergia/Services/WindowCalc.cs:1-118
+   /tests/FlussiEnergia.Tests/WindowCalcTests.cs:1-220
+   /src/FlussiEnergia/Services/DeviceRules.cs:1-93
+   /tests/FlussiEnergia.Tests/DeviceRulesTests.cs:1-220
+   /src/FlussiEnergia/Services/RowMapper.cs:1-66
+   </final_answer>
+
+<final_answer>
+/src/FlussiEnergia/Services/MessageParser.cs:1-175
+/src/FlussiEnergia/Services/BatchProcessor.cs:1-111
+/tests/FlussiEnergia.Tests/BatchProcessorTests.cs:1-232
+/src/FlussiEnergia/Services/RowMapper.cs:1-66
+</final_answer>● search_code_subagent
+
+ ● search_code_subagent Locate MessageParser.Parse implementation and exact branches where outpu… 5s
+   └ <final_answer>
+ ● file_search **/MessageParser.cs · query: "**/MessageParser.cs"
+   └ 1 files found:
+ ● grep_search Parse.*implementation|public.*Parse|private.*Parse · query: "Parse.*implementation|p…
+   └ 3 matches
+ ● grep_search output.*error.*null.*returned.*null|outputError.*null.*message.*null · query: "outpu…
+   └ No matches found for query: output.*error.*null.*returned.*null|outputError.*...
+ ● file_search **/BatchProcessor*.cs · query: "**/BatchProcessor*.cs"
+   └ 2 files found:
+ ● grep_search string.*fallback|fallback.*string · query: "string.*fallback|fallback.*string", isRe…
+   └ No matches found for query: string.*fallback|fallback.*string
+ ● file_search **/RowMapper*.cs · query: "**/RowMapper*.cs"
+   └ 2 files found:
+ ● grep_search Merge.*RowMapper|RowMapper.*merge · query: "Merge.*RowMapper|RowMapper.*merge", isRe…
+   └ 18 matches found before output was truncated (more results are available; sea...
+ ● file_search **/tests/**/*BatchProcessor*.cs · query: "**/tests/**/*BatchProcessor*.cs"
+   └ 1 files found:
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● grep_search Parse\( · query: "Parse\(", isRegexp: true, includePattern: "**/MessageParser.*"
+   └ 3 matches
+ ● grep_search out\s*string\?\s*error · query: "out\s*string\?\s*error", isRegexp: true, includePat…
+   └ 2 matches
+ ● grep_search RawMessage\? · query: "RawMessage\?", isRegexp: true, includePattern: "**/MessagePar…
+   └ 1 matches
+ ● file_search **/BatchProcessor*.cs · query: "**/BatchProcessor*.cs"
+   └ 2 files found:
+ ● grep_search BatchProcessor · query: "BatchProcessor", isRegexp: false
+   └ 70 matches found before output was truncated (more results are available; sea...
+ ● file_search **/RowMapper*.cs · query: "**/RowMapper*.cs"
+   └ 2 files found:
+ ● grep_search Merge\( · query: "Merge\(", isRegexp: true, includePattern: "**/RowMapper.*"
+   └ 1 matches
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● grep_search Parse\( · query: "Parse\(", isRegexp: true, includePattern: "**/BatchProcessor*.cs"
+   └ 8 matches
+ ● grep_search MessageParser · query: "MessageParser", isRegexp: false, includePattern: "**/BatchPr…
+   └ 3 matches
+ ● grep_search string.*fallback|fallback.*string · query: "string.*fallback|fallback.*string", isRe…
+   └ No matches found for query: string.*fallback|fallback.*string
+ ● grep_search RowMapper\.Merge\( · query: "RowMapper\.Merge\(", isRegexp: true, includePattern: "*…
+   └ 6 matches
+ ● grep_search output.*error.*null · query: "output.*error.*null", isRegexp: true, includePattern: …
+   └ No matches found for query: output.*error.*null
+ ● <final_answer>
+   /src/FlussiEnergia/Services/MessageParser.cs:1-175
+   /src/FlussiEnergia/Services/BatchProcessor.cs:1-111
+   /tests/FlussiEnergia.Tests/BatchProcessorTests.cs:1-232
+   /src/FlussiEnergia/Services/RowMapper.cs:1-66
+   </final_answer>
+
+● Response was interrupted due to a server error. Retrying...
+
+<final_answer>
+/src/FlussiEnergia/Services/RowMapper.cs:24-66
+/tests/FlussiEnergia.Tests/RowMapperTests.cs:49-136
+/src/FlussiEnergia/Services/BatchProcessor.cs:90-96
+/esperimento/06-A-run.txt:310-335
+/esperimento/stryker-run1/mutation-report.json:1-40
+/esperimento/stryker-run2/mutation-report.json:1-40
+</final_answer>● search_code_subagent
+
+ ● search_code_subagent Provide exact full RowMapper.cs merge function and relevant line numbers, p…
+   └ <final_answer>
+ ● file_search **/RowMapper.cs · query: "**/RowMapper.cs"
+   └ 1 files found:
+ ● grep_search merge.*function|public.*merge|Merge\s*\( · query: "merge.*function|public.*merge|Mer…
+   └ 1 matches
+ ● file_search **/WindowCalc*.cs · query: "**/WindowCalc*.cs"
+   └ 2 files found:
+ ● file_search **/Merge_CombinesDuplicatesAndUsesMinMaxAndMessageWeightedPower*.cs · query: "**/Mer…
+   └ No files found matching pattern: **/Merge_CombinesDuplicatesAndUsesMinMaxAndM...
+ ● file_search **/tests/**/*WindowCalc*.cs · query: "**/tests/**/*WindowCalc*.cs"
+   └ 1 files found:
+ ● grep_search Merge_CombinesDuplicatesAndUsesMinMaxAndMessageWeightedPower · query: "Merge_Combine…
+   └ 4 matches found before output was truncated (more results are available; sear...
+ ● file_search **/stryker-config.json · query: "**/stryker-config.json"
+   └ 1 files found:
+ ● file_search **/StrykerOutput/** · query: "**/StrykerOutput/**"
+   └ 12 files found:
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● read_file filePath: "~…", startLine: …
+   └ File: `~
+ ● grep_search Merge_CombinesDuplicatesAndUsesMinMaxAndMessageWeightedPower · query: "Merge_Combine…
+   └ 4 matches found before output was truncated (more results are available; sear...
+ ● file_search **/WindowCalcTests*.cs · query: "**/WindowCalcTests*.cs"
+   └ 1 files found:
+ ● grep_search Merge\( · query: "Merge\(", isRegexp: true, includePattern: "**/WindowCalc*.cs"
+   └ No matches found for query: Merge\(
+ ● grep_search messageWeightedPower|MessageWeightedPower · query: "messageWeightedPower|MessageWeig…
+   └ 4 matches found before output was truncated (more results are available; sear...
+ ● file_search **/FlussiEnergia.Tests/** · query: "**/FlussiEnergia.Tests/**"
+   └ 40+ files found (showing first 20; more results are available):
+ ● grep_search Merge · query: "Merge", isRegexp: false
+   └ 35 matches found before output was truncated (more results are available; sea...
+ ● <final_answer>
+   /src/FlussiEnergia/Services/RowMapper.cs:24-66
+   /tests/FlussiEnergia.Tests/RowMapperTests.cs:49-136
+   /src/FlussiEnergia/Services/BatchProcessor.cs:90-96
+   /esperimento/06-A-run.txt:310-335
+   /esperimento/stryker-run1/mutation-report.json:1-40
+   /esperimento/stryker-run2/mutation-report.json:1-40
+   </final_answer>
+
+Ho individuato alcuni casi di bordo non coperti; due mutazioni dei conteggi vuoti risultano invece equivalenti nel codice attuale (`Sum()` e `+= 0` non cambiano lo stato). Aggiungo test che distinguano le mutazioni osservabili e verifico il progetto.
+
+● Edit
+  │ Edit tests/FlussiEnergia.Tests/BatchProcessorTests.cs
+  │ Edit tests/FlussiEnergia.Tests/DeviceRulesTests.cs
+  │ Edit tests/FlussiEnergia.Tests/RowMapperTests.cs
+  └ Edit tests/FlussiEnergia.Tests/WindowCalcTests.cs
+
+● Run FlussiEnergia xUnit tests (shell)
+  │ dotnet test tests/FlussiEnergia.Tests
+  └ 8 lines…
+
+● Confirm modified test files (shell)
+  │ git status --short
+  └ 7 lines…
+
+● Review test changes for whitespace and content (shell)
+  │ git diff --check && git diff -- tests/FlussiEnergia.Tests/BatchProcessorTests.cs
+  │ tests/FlussiEnergia.Tests/DeviceRulesTests.cs tests/FlussiEnergia.Tests/RowMapperTests.cs
+  │ tests/FlussiEnergia.Tests/WindowCalcTests.cs
+  └ 158 lines…
+
+Aggiunti test mirati per deduplicazione al limite di capacità, baseline energetica zero, media pesata, estremi di temperatura e tensione e ordinamento di `Drain`. `dotnet test tests/FlussiEnergia.Tests` compila e passa: **135 test superati**; `git diff --check` non segnala problemi.
+
+Restano tre mutazioni che i test non possono distinguere nel codice attuale: il fallback `"errore sconosciuto"` non è raggiungibile perché `MessageParser.Parse` valorizza sempre `error` quando restituisce `null`; le mutazioni `Count > 0` → `Count >= 0` sono equivalenti, dato che sulle liste vuote `Sum()` vale zero e gli aggiornamenti aggiungono zero. Non ho modificato `src`, come richiesto.
+
+Session exported to: ~/copilot-stryker/analisi-legacy/esperimento/06-A-sessione.md
+
+
+Changes    +107 -0
+AI Credits 1.1 (3m 29s)
+Tokens     ↑ 457.7k (341.8k cached, 36.8k written) • ↓ 13.4k
+Resume     copilot --resume=5f3109a1-ce44-4a68-9284-120ba5ec4533

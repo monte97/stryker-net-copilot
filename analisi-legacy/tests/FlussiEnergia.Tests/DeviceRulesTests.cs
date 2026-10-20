@@ -144,6 +144,19 @@ public class DeviceRulesTests
     }
 
     [Fact]
+    public void Check_DoesNotReportSpikeWhenAvailableBaselineIsZero()
+    {
+        var rules = Rules(spikeFactor: 2m, baselineWindows: 2);
+
+        Assert.Empty(rules.Check(DeviceType.Meter, new[]
+        {
+            Window(energy: 0m),
+            Window(energy: 0m),
+            Window(energy: 10m)
+        }));
+    }
+
+    [Fact]
     public void Check_ReportsDataGapOnlyWhenMissingWindowsExceedConfiguredLimit()
     {
         var rules = Rules(maxGapWindows: 1);
