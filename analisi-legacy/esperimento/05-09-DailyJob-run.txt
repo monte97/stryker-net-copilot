@@ -1,0 +1,101 @@
+/ Search (grep)
+  │ "class DailyJob|DailyJob" in *.cs (src, tests)
+  └ 2 lines found
+
+/ Search (glob)
+  │ "**/*.csproj"
+  └ 2 files found
+
+● Inspect DailyJob and test project files (shell)
+  │ git status --short && find src/FlussiEnergia/Services tests/FlussiEnergia.Tests -maxdepth 3
+  │ -type f | sort | head -120
+  └ 26 lines…
+
+● Read DailyJob.cs
+  │ src/FlussiEnergia/Services/DailyJob.cs
+  └ 44 lines read
+
+● Read BillingCalcTests.cs
+  │ tests/FlussiEnergia.Tests/BillingCalcTests.cs
+  └ 196 lines read
+
+● Read DeviceRulesTests.cs
+  │ tests/FlussiEnergia.Tests/DeviceRulesTests.cs
+  └ 245 lines read
+
+● Read FlussiEnergia.Tests.csproj
+  │ tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj
+  └ 25 lines read
+
+/ Search (grep)
+  │ "interface IDeviceRegistry|class .*Registry|record .*Device|class
+  │ Device|Get.*Device|IDeviceRegistry|class BillingCalc|class DeviceRules" in *.cs (src)
+  └ 8 lines found
+
+● Read Contracts.cs
+  │ src/FlussiEnergia/Contracts/Contracts.cs
+  └ 22 lines read
+
+● Read Messages.cs
+  │ src/FlussiEnergia/Models/Messages.cs
+  └ 59 lines read
+
+● Read BillingCalc.cs
+  │ src/FlussiEnergia/Services/BillingCalc.cs
+  └ 63 lines read
+
+● Read DeviceRules.cs
+  │ src/FlussiEnergia/Services/DeviceRules.cs
+  └ 92 lines read
+
+✗ Read EnricherTests.cs
+  │ ~/tests/FlussiE
+  │ nergia.Tests/EnricherTests.cs
+  └ Permission denied because no interactive user response was available. Retry in an interactive
+    session so the user can approve it, or try an alternative that does not require this permission.
+  Approval check
+    └ ✗ Denied, no one to approve
+
+✗ Read WindowCalcTests.cs
+  │ ~/tests/FlussiE
+  │ nergia.Tests/WindowCalcTests.cs
+  └ Permission denied because no interactive user response was available. Retry in an interactive
+    session so the user can approve it, or try an alternative that does not require this permission.
+  Approval check
+    └ ✗ Denied, no one to approve
+
+/ Search (grep)
+  │ "class WindowAggregate|class DailyResult|class DailyBill|class Anomaly|enum TariffBand|enum
+  │ AnomalyKind" in *.cs (src/FlussiEnergia)
+  └ 6 lines found
+
+● Read Results.cs
+  │ src/FlussiEnergia/Models/Results.cs
+  └ 88 lines read
+
+● Confirm test project location (shell)
+  │ pwd && git rev-parse --show-toplevel && ls tests/FlussiEnergia.Tests
+  └ 13 lines…
+
+● Edit
+  └ Create tests/FlussiEnergia.Tests/DailyJobTests.cs
+
+● Run FlussiEnergia unit tests (shell)
+  │ dotnet test tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj --no-restore
+  └ 6 lines…
+
+● Check test changes and worktree status (shell)
+  │ git diff --check && git status --short && git diff -- tests/FlussiEnergia.Tests/DailyJobTests.cs
+  └ 4 lines…
+
+Aggiunti **4 test unitari xUnit** per `DailyJob`: filtraggio per sito, ordinamento delle finestre per dispositivo e delle anomalie, selezione del primo fuso orario noto e fallback a UTC, oltre al caso senza finestre del sito.
+
+`dotnet test tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj --no-restore` è passato: **129 test superati, 0 falliti**.
+
+Session exported to: ~/copilot-stryker/analisi-legacy/esperimento/05-09-DailyJob-sessione.md
+
+
+Changes    +165 -0
+AI Credits 0.7 (1m 3s)
+Tokens     ↑ 203.5k (184.5k cached, 19.1k written) • ↓ 5.6k (2.4k reasoning)
+Resume     copilot --resume=f6877eb5-1259-4b16-ac09-ef7f9ed65337
