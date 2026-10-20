@@ -1,0 +1,71 @@
+● Locate billing code and tests (shell)
+  │ git status --short && rg -n "BillingCalc|DailyJob|Billing|Daily" . --glob '!**/bin/**' --glob
+  │ '!**/obj/**'
+  └ 11 lines…
+
+/ Search (grep)
+  │ "class BillingCalc|class DailyJob|BillingCalc|DailyJob" in *.cs (src, tests)
+  └ 90 lines found
+
+/ Search (glob)
+  │ "tests/FlussiEnergia.Tests/**/*"
+  └ 128 files found
+
+/ Search (glob)
+  │ "src/FlussiEnergia/**/*"
+  └ 48 files found
+
+● Read DailyJob.cs
+  │ src/FlussiEnergia/Services/DailyJob.cs
+  └ 44 lines read
+
+● Read BillingCalcTests.cs
+  │ tests/FlussiEnergia.Tests/BillingCalcTests.cs
+  └ 196 lines read
+
+● Read Contracts.cs
+  │ src/FlussiEnergia/Contracts/Contracts.cs
+  └ 22 lines read
+
+● Read BillingCalc.cs
+  │ src/FlussiEnergia/Services/BillingCalc.cs
+  └ 63 lines read
+
+● Read DailyJobTests.cs
+  │ tests/FlussiEnergia.Tests/DailyJobTests.cs
+  └ 164 lines read
+
+● Read Results.cs
+  │ src/FlussiEnergia/Models/Results.cs
+  └ 88 lines read
+
+● Read FlussiEnergia.Tests.csproj
+  │ tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj
+  └ 25 lines read
+
+Aggiungo casi mirati alle due transizioni italiane del 2026: il giorno primaverile da 23 ore e quello autunnale da 25, più un test di `DailyJob` per assicurare che usi il fuso `Europe/Rome`.
+
+● Edit
+  │ Edit tests/FlussiEnergia.Tests/BillingCalcTests.cs
+  └ Edit tests/FlussiEnergia.Tests/DailyJobTests.cs
+
+● Review test-only changes (shell)
+  │ git diff -- tests/FlussiEnergia.Tests/BillingCalcTests.cs
+  │ tests/FlussiEnergia.Tests/DailyJobTests.cs && git status --short
+  └ 97 lines…
+
+● Run FlussiEnergia xUnit tests (shell)
+  │ dotnet test tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj
+  └ 8 lines…
+
+Aggiunti test xUnit per `BillingCalc` nei giorni di cambio dell’ora in `Europe/Rome`: verificano le 92 finestre del giorno primaverile da 23 ore e le 100 di quello autunnale da 25, escludendo le finestre dei giorni adiacenti. Un test di `DailyJob` controlla inoltre la bolletta del giorno autunnale usando il fuso del dispositivo.
+
+`dotnet test tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj` compilato con successo: **138 test superati**. Nessuna modifica a `src`.
+
+Session exported to: ~/copilot-stryker/analisi-legacy/esperimento/06-B-sessione.md
+
+
+Changes    +70 -0
+AI Credits 0.57 (1m 7s)
+Tokens     ↑ 153.4k (133.9k cached, 19.5k written) • ↓ 3.9k (2.0k reasoning)
+Resume     copilot --resume=bd55e3a6-3fc8-47d0-9193-70a9c1e76ec5

@@ -59,6 +59,32 @@ public class DailyJobTests
     }
 
     [Fact]
+    public void Run_BillsAllWindowsOnThe25HourDayInTheDeviceTimezone()
+    {
+        var registry = new TestDeviceRegistry(("device-a", "Europe/Rome"));
+        var job = CreateJob(registry, Rules());
+        var day = new DateOnly(2026, 10, 25);
+        var utcDayStart = DateTimeOffset.Parse("2026-10-24T22:00:00Z");
+        var windows = Enumerable.Range(0, 100)
+            .Select(index => Window(
+                "site-a",
+                "device-a",
+                utcDayStart.AddMinutes(index * 15).ToString("O"),
+                0.25m))
+            .ToArray();
+
+        var result = job.Run("site-a", day, windows);
+
+        Assert.Equal(100, result.Bill.Windows);
+        Assert.Equal(1, result.Bill.Devices);
+        Assert.Equal(25m, result.Bill.TotalKwh);
+        Assert.Equal(
+            new Dictionary<TariffBand, decimal> { [TariffBand.F3] = 25m },
+            result.Bill.EnergyByBand);
+        Assert.Empty(result.Anomalies);
+    }
+
+    [Fact]
     public void Run_FallsBackToUtcWhenNoSiteDeviceHasAKnownTimezone()
     {
         var registry = new TestDeviceRegistry(("device-empty", string.Empty));

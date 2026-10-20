@@ -80,6 +80,50 @@ public class BillingCalcTests
             tariffs.RequestedPrices.OrderBy(band => band));
     }
 
+    public static TheoryData<DateOnly, DateTimeOffset, DateTimeOffset, int> DaylightSavingCases => new()
+    {
+        {
+            new DateOnly(2026, 3, 29),
+            DateTimeOffset.Parse("2026-03-28T23:00:00Z"),
+            DateTimeOffset.Parse("2026-03-29T22:00:00Z"),
+            92
+        },
+        {
+            new DateOnly(2026, 10, 25),
+            DateTimeOffset.Parse("2026-10-24T22:00:00Z"),
+            DateTimeOffset.Parse("2026-10-25T23:00:00Z"),
+            100
+        }
+    };
+
+    [Theory]
+    [MemberData(nameof(DaylightSavingCases))]
+    public void Build_IncludesEveryWindowOnItalianDaylightSavingTransitionDays(
+        DateOnly day,
+        DateTimeOffset utcDayStart,
+        DateTimeOffset utcNextDayStart,
+        int expectedWindows)
+    {
+        var calc = new BillingCalc(new TestTariffProvider());
+        var windows = Enumerable.Range(0, expectedWindows)
+            .Select(index => Window(
+                "site-a",
+                "device-a",
+                utcDayStart.AddMinutes(index * 15).ToString("O"),
+                0.25m))
+            .Append(Window("site-a", "device-before", utcDayStart.AddMinutes(-15).ToString("O"), 10m))
+            .Append(Window("site-a", "device-after", utcNextDayStart.ToString("O"), 10m));
+
+        var bill = calc.Build("site-a", day, "Europe/Rome", windows);
+
+        Assert.Equal(expectedWindows, bill.Windows);
+        Assert.Equal(1, bill.Devices);
+        Assert.Equal(expectedWindows * 0.25m, bill.TotalKwh);
+        Assert.Equal(
+            new Dictionary<TariffBand, decimal> { [TariffBand.F3] = expectedWindows * 0.25m },
+            bill.EnergyByBand);
+    }
+
     [Fact]
     public void Build_TreatsEveryWindowAsF3OnHoliday()
     {
