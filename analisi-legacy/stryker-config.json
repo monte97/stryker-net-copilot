@@ -1,11 +1,24 @@
 {
   "stryker-config": {
     "project": "FlussiEnergia.csproj",
-    "test-projects": ["tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj"],
+    "test-projects": [
+      "tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj"
+    ],
     "solution": "FlussiEnergia.slnx",
-    "mutate": ["**/Services/*.cs"],
-    "reporters": ["html", "json", "cleartext"],
+    "mutate": [
+      "**/Services/*.cs"
+    ],
+    "reporters": [
+      "html",
+      "json",
+      "cleartext"
+    ],
     "mutation-level": "Standard",
-    "concurrency": 4
+    "concurrency": 4,
+    "thresholds": {
+      "high": 95,
+      "low": 90,
+      "break": 90
+    }
   }
 }

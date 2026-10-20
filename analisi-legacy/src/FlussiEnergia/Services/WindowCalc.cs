@@ -47,6 +47,7 @@ public class WindowCalc
         agg.MessageCount++;
 
         var energy = usable.Where(x => x.Metric == Metric.Energy).Select(x => x.Value).ToList();
+        // Stryker disable once Equality : equivalente, la somma di una lista vuota è 0
         if (energy.Count > 0)
             agg.EnergyKwh += energy.Sum();
 
@@ -58,6 +59,7 @@ public class WindowCalc
         }
 
         var power = usable.Where(x => x.Metric == Metric.Power).Select(x => x.Value).ToList();
+        // Stryker disable once Equality : equivalente, la somma di una lista vuota è 0
         if (power.Count > 0)
         {
             agg.PowerSumKw += power.Sum();

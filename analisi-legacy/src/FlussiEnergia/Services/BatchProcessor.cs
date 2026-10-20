@@ -40,6 +40,7 @@ public class BatchProcessor
             if (msg == null)
             {
                 stats.Invalid++;
+                // Stryker disable once String : irraggiungibile, il parser imposta sempre l'errore quando ritorna null
                 stats.Errors.Add(error ?? "errore sconosciuto");
                 continue;
             }

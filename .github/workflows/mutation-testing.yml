@@ -1,0 +1,24 @@
+# Mutation testing sulla pull request: solo il codice cambiato rispetto al ramo di destinazione,
+# con la soglia "break" di stryker-config.json. Sotto soglia, il check fallisce.
+name: mutation-testing
+
+on:
+  pull_request:
+    paths:
+      - "analisi-legacy/**"
+
+jobs:
+  stryker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: analisi-legacy
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - run: dotnet tool restore
+      - run: dotnet stryker --config-file stryker-config.json --since:origin/${{ github.base_ref }}
