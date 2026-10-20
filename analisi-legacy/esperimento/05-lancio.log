@@ -12,3 +12,5 @@ exit 0 ; Changes    +250 -4 AI Credits 0.68 (59s)
 exit 0 ; Changes    +200 -3 AI Credits 0.81 (1m 12s) 
 === 05-07-RowMapper 14:27:59
 exit 0 ; Changes    +171 -0 AI Credits 0.62 (55s) 
+=== 05-08-BatchProcessor 14:28:56
+exit 0 ; Changes    +232 -0 AI Credits 0.74 (51s) 

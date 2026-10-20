@@ -1,0 +1,89 @@
+● Read BatchProcessor.cs
+  │ src/FlussiEnergia/Services/BatchProcessor.cs
+  └ 110 lines read
+
+● Read FlussiEnergia.Tests.csproj
+  │ tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj
+  └ 25 lines read
+
+/ Search (glob)
+  │ "tests/FlussiEnergia.Tests/**/*"
+  └ 125 files found
+
+● Check worktree and existing test files (shell)
+  │ git status --short && find tests/FlussiEnergia.Tests -maxdepth 3 -type f
+  └ 16 lines…
+
+● Read WindowCalcTests.cs
+  │ tests/FlussiEnergia.Tests/WindowCalcTests.cs
+  └ 219 lines read
+
+● Read MessageParserTests.cs
+  │ tests/FlussiEnergia.Tests/MessageParserTests.cs
+  └ 206 lines read
+
+/ Search (glob)
+  │ "src/FlussiEnergia/**/*.cs"
+  └ 12 files found
+
+/ Search (grep)
+  │ "class (MessageParser|Enricher|WindowCalc)|interface IWindowStore|record .*Message|enum
+  │ EnrichStatus|class BatchStats" (src/FlussiEnergia)
+  └ 6 lines found
+
+● Read Contracts.cs
+  │ src/FlussiEnergia/Contracts/Contracts.cs
+  └ 22 lines read
+
+● Read Enricher.cs
+  │ src/FlussiEnergia/Services/Enricher.cs
+  └ 27 lines read
+
+● Read Messages.cs
+  │ src/FlussiEnergia/Models/Messages.cs
+  └ 59 lines read
+
+● Read DeviceRules.cs
+  │ src/FlussiEnergia/Services/DeviceRules.cs
+  └ 92 lines read
+
+● Read Results.cs
+  │ src/FlussiEnergia/Models/Results.cs
+  └ 88 lines read
+
+● Read WindowCalc.cs
+  │ src/FlussiEnergia/Services/WindowCalc.cs
+  └ 117 lines read
+
+● Read RowMapper.cs
+  │ src/FlussiEnergia/Services/RowMapper.cs
+  └ 65 lines read
+
+● Read EnricherTests.cs
+  │ tests/FlussiEnergia.Tests/EnricherTests.cs
+  └ 70 lines read
+
+● Edit
+  └ Create tests/FlussiEnergia.Tests/BatchProcessorTests.cs
+
+● Run unit tests and check patch formatting (shell)
+  │ dotnet test tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj --no-restore && git diff
+  │ --check
+  └ 6 lines…
+
+● Confirm new tests and preserve unrelated worktree changes (shell)
+  │ git status --short && git diff --no-index -- /dev/null
+  │ tests/FlussiEnergia.Tests/BatchProcessorTests.cs | sed -n '1,260p'
+  └ 241 lines…
+
+Aggiunti 9 test unitari per `BatchProcessor`, che coprono payload non validi e futuri, limiti temporali, messaggi tardivi e duplicati, dispositivi sconosciuti o inattivi, unità non riconosciute, capacità della deduplicazione e salvataggio delle finestre chiuse.
+
+`dotnet test tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj --no-restore` è passato: **125 test superati, 0 falliti**. `git diff --check` non ha rilevato problemi.
+
+Session exported to: ~/copilot-stryker/analisi-legacy/esperimento/05-08-BatchProcessor-sessione.md
+
+
+Changes    +232 -0
+AI Credits 0.74 (51s)
+Tokens     ↑ 205.0k (180.4k cached, 24.6k written) • ↓ 5.1k (1.8k reasoning)
+Resume     copilot --resume=4e1de467-1591-4caf-8424-8e43bd3397a4
