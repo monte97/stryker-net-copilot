@@ -1,0 +1,329 @@
+● Read Units.cs
+  │ src/FlussiEnergia/Services/Units.cs
+  └ 36 lines read
+
+● Read FlussiEnergia.Tests.csproj
+  │ tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj
+  └ 25 lines read
+
+● Check repository changes (shell)
+  │ git status --short
+  └ 3 lines…
+
+/ Search (glob)
+  │ "tests/FlussiEnergia.Tests/**/*"
+  └ 119 files found
+
+● Read MessageParserTests.cs
+  │ tests/FlussiEnergia.Tests/MessageParserTests.cs
+  └ 206 lines read
+
+● Edit
+  └ Create tests/FlussiEnergia.Tests/UnitsTests.cs
+
+✗ Run FlussiEnergia unit tests (shell)
+  │ dotnet test tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj --no-restore
+  └ FlussiEnergia ->
+    ~/
+    copilot-stryker/analisi-legacy/src/FlussiEnergia/bin/Debug/net10.0/FlussiEnergia.dll
+    FlussiEnergia.Tests -> ~/copilot-stryker/analisi-legacy/tests/FlussiEnergia.Tests/bin/Debug/net10.
+    0/FlussiEnergia.Tests.dll
+    Esecuzione dei test per ~/copilot-stryker/analisi-legacy/tests/FlussiEnergia.Tests/bin/Debug/net10
+    .0/FlussiEnergia.Tests.dll (.NETCoreApp,Version=v10.0)
+    Un totale di 1 file di test corrisponde al criterio specificato.
+    [xUnit.net 00:00:00.18]
+    FlussiEnergia.Tests.UnitsTests.ToVolt_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    -0,23, unit: "kV", expected: -230) [FAIL]
+    [xUnit.net 00:00:00.19]
+    FlussiEnergia.Tests.UnitsTests.ToVolt_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    230, unit: "V", expected: 230) [FAIL]
+    Non superato
+    FlussiEnergia.Tests.UnitsTests.ToVolt_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    -0,23, unit: "kV", expected: -230) [< 1 ms]
+    Messaggio di errore:
+    System.ArgumentException : Object of type 'System.Int32' cannot be converted to type
+    'System.Nullable`1[System.Decimal]'.
+    Analisi dello stack:
+    at System.RuntimeType.CheckValue(Object& value, Binder binder, CultureInfo culture, BindingFlags
+    invokeAttr)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr,
+    Binder binder, Object[] parameters, CultureInfo culture)
+    at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder
+    binder, Object[] parameters, CultureInfo culture)
+    --- End of stack trace from previous location ---
+    Non superato
+    FlussiEnergia.Tests.UnitsTests.ToVolt_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    230, unit: "V", expected: 230) [< 1 ms]
+    Messaggio di errore:
+    System.ArgumentException : Object of type 'System.Int32' cannot be converted to type
+    'System.Nullable`1[System.Decimal]'.
+    Analisi dello stack:
+    at System.RuntimeType.CheckValue(Object& value, Binder binder, CultureInfo culture, BindingFlags
+    invokeAttr)
+    [xUnit.net 00:00:00.19]
+    FlussiEnergia.Tests.UnitsTests.ToVolt_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    0,4, unit: "kV", expected: 400) [FAIL]
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr,
+    Binder binder, Object[] parameters, CultureInfo culture)
+    at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder
+    binder, Object[] parameters, CultureInfo culture)
+    --- End of stack trace from previous location ---
+    [xUnit.net 00:00:00.19]     FlussiEnergia.Tests.UnitsTests.ToCelsius_ConvertsSupportedUnitsAndRe
+    turnsNullForUnknownUnits(value: 21,5, unit: "C", expected: 21,5) [FAIL]
+    [xUnit.net 00:00:00.19]     FlussiEnergia.Tests.UnitsTests.ToCelsius_ConvertsSupportedUnitsAndRe
+    turnsNullForUnknownUnits(value: 0, unit: "K", expected: -273,14999999999998) [FAIL]
+    [xUnit.net 00:00:00.19]     FlussiEnergia.Tests.UnitsTests.ToCelsius_ConvertsSupportedUnitsAndRe
+    turnsNullForUnknownUnits(value: 21,5, unit: "°C", expected: 21,5) [FAIL]
+    [xUnit.net 00:00:00.19]     FlussiEnergia.Tests.UnitsTests.ToCelsius_ConvertsSupportedUnitsAndRe
+    turnsNullForUnknownUnits(value: 212, unit: "°F", expected: 100) [FAIL]
+    [xUnit.net 00:00:00.19]     FlussiEnergia.Tests.UnitsTests.ToCelsius_ConvertsSupportedUnitsAndRe
+    turnsNullForUnknownUnits(value: -40, unit: "F", expected: -40) [FAIL]
+    Non superato
+    FlussiEnergia.Tests.UnitsTests.ToVolt_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    0,4, unit: "kV", expected: 400) [< 1 ms]
+    Messaggio di errore:
+    System.ArgumentException : Object of type 'System.Int32' cannot be converted to type
+    'System.Nullable`1[System.Decimal]'.
+    Analisi dello stack:
+    at System.RuntimeType.CheckValue(Object& value, Binder binder, CultureInfo culture, BindingFlags
+    invokeAttr)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr,
+    Binder binder, Object[] parameters, CultureInfo culture)
+    at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder
+    binder, Object[] parameters, CultureInfo culture)
+    --- End of stack trace from previous location ---
+    Non superato FlussiEnergia.Tests.UnitsTests.ToCelsius_ConvertsSupportedUnitsAndReturnsNullForUnk
+    nownUnits(value: 21,5, unit: "C", expected: 21,5) [< 1 ms]
+    Messaggio di errore:
+    System.ArgumentException : Object of type 'System.Double' cannot be converted to type
+    'System.Nullable`1[System.Decimal]'.
+    Analisi dello stack:
+    at System.RuntimeType.CheckValue(Object& value, Binder binder, CultureInfo culture, BindingFlags
+    invokeAttr)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr,
+    Binder binder, Object[] parameters, CultureInfo culture)
+    at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder
+    binder, Object[] parameters, CultureInfo culture)
+    --- End of stack trace from previous location ---
+    Non superato FlussiEnergia.Tests.UnitsTests.ToCelsius_ConvertsSupportedUnitsAndReturnsNullForUnk
+    nownUnits(value: 0, unit: "K", expected: -273,14999999999998) [< 1 ms]
+    Messaggio di errore:
+    System.ArgumentException : Object of type 'System.Double' cannot be converted to type
+    'System.Nullable`1[System.Decimal]'.
+    Analisi dello stack:
+    at System.RuntimeType.CheckValue(Object& value, Binder binder, CultureInfo culture, BindingFlags
+    invokeAttr)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr,
+    Binder binder, Object[] parameters, CultureInfo culture)
+    at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder
+    binder, Object[] parameters, CultureInfo culture)
+    --- End of stack trace from previous location ---
+    Non superato FlussiEnergia.Tests.UnitsTests.ToCelsius_ConvertsSupportedUnitsAndReturnsNullForUnk
+    nownUnits(value: 21,5, unit: "°C", expected: 21,5) [< 1 ms]
+    Messaggio di errore:
+    System.ArgumentException : Object of type 'System.Double' cannot be converted to type
+    'System.Nullable`1[System.Decimal]'.
+    Analisi dello stack:
+    at System.RuntimeType.CheckValue(Object& value, Binder binder, CultureInfo culture, BindingFlags
+    invokeAttr)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr,
+    Binder binder, Object[] parameters, CultureInfo culture)
+    at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder
+    binder, Object[] parameters, CultureInfo culture)
+    --- End of stack trace from previous location ---
+    Non superato FlussiEnergia.Tests.UnitsTests.ToCelsius_ConvertsSupportedUnitsAndReturnsNullForUnk
+    nownUnits(value: 212, unit: "°F", expected: 100) [< 1 ms]
+    Messaggio di errore:
+    System.ArgumentException : Object of type 'System.Int32' cannot be converted to type
+    'System.Nullable`1[System.Decimal]'.
+    Analisi dello stack:
+    at System.RuntimeType.CheckValue(Object& value, Binder binder, CultureInfo culture, BindingFlags
+    invokeAttr)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr,
+    Binder binder, Object[] parameters, CultureInfo culture)
+    at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder
+    binder, Object[] parameters, CultureInfo culture)
+    --- End of stack trace from previous location ---
+    Non superato FlussiEnergia.Tests.UnitsTests.ToCelsius_ConvertsSupportedUnitsAndReturnsNullForUnk
+    nownUnits(value: -40, unit: "F", expected: -40) [< 1 ms]
+    Messaggio di errore:
+    System.ArgumentException : Object of type 'System.Int32' cannot be converted to type
+    'System.Nullable`1[System.Decimal]'.
+    Analisi dello stack:
+    at System.RuntimeType.CheckValue(Object& value, Binder binder, CultureInfo culture, BindingFlags
+    invokeAttr)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr,
+    Binder binder, Object[] parameters, CultureInfo culture)
+    at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder
+    binder, Object[] parameters, CultureInfo culture)
+    --- End of stack trace from previous location ---
+    [xUnit.net 00:00:00.19]     FlussiEnergia.Tests.UnitsTests.ToCelsius_ConvertsSupportedUnitsAndRe
+    turnsNullForUnknownUnits(value: 32, unit: "F", expected: 0) [FAIL]
+    [xUnit.net 00:00:00.19]     FlussiEnergia.Tests.UnitsTests.ToCelsius_ConvertsSupportedUnitsAndRe
+    turnsNullForUnknownUnits(value: 273,15, unit: "K", expected: 0) [FAIL]
+    [xUnit.net 00:00:00.19]
+    FlussiEnergia.Tests.UnitsTests.ToKwh_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    -500, unit: "Wh", expected: -0,5) [FAIL]
+    [xUnit.net 00:00:00.19]
+    FlussiEnergia.Tests.UnitsTests.ToKwh_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    1500, unit: "Wh", expected: 1,5) [FAIL]
+    [xUnit.net 00:00:00.19]
+    FlussiEnergia.Tests.UnitsTests.ToKwh_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    1,5, unit: "MWh", expected: 1500) [FAIL]
+    Non superato FlussiEnergia.Tests.UnitsTests.ToCelsius_ConvertsSupportedUnitsAndReturnsNullForUnk
+    nownUnits(value: 32, unit: "F", expected: 0) [< 1 ms]
+    Messaggio di errore:
+    System.ArgumentException : Object of type 'System.Int32' cannot be converted to type
+    'System.Nullable`1[System.Decimal]'.
+    Analisi dello stack:
+    at System.RuntimeType.CheckValue(Object& value, Binder binder, CultureInfo culture, BindingFlags
+    invokeAttr)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr,
+    Binder binder, Object[] parameters, CultureInfo culture)
+    at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder
+    binder, Object[] parameters, CultureInfo culture)
+    --- End of stack trace from previous location ---
+    Non superato FlussiEnergia.Tests.UnitsTests.ToCelsius_ConvertsSupportedUnitsAndReturnsNullForUnk
+    nownUnits(value: 273,15, unit: "K", expected: 0) [< 1 ms]
+    Messaggio di errore:
+    System.ArgumentException : Object of type 'System.Int32' cannot be converted to type
+    'System.Nullable`1[System.Decimal]'.
+    Analisi dello stack:
+    at System.RuntimeType.CheckValue(Object& value, Binder binder, CultureInfo culture, BindingFlags
+    invokeAttr)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr,
+    Binder binder, Object[] parameters, CultureInfo culture)
+    at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder
+    binder, Object[] parameters, CultureInfo culture)
+    --- End of stack trace from previous location ---
+    Non superato
+    FlussiEnergia.Tests.UnitsTests.ToKwh_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    -500, unit: "Wh", expected: -0,5) [< 1 ms]
+    Messaggio di errore:
+    System.ArgumentException : Object of type 'System.Double' cannot be converted to type
+    'System.Nullable`1[System.Decimal]'.
+    Analisi dello stack:
+    at System.RuntimeType.CheckValue(Object& value, Binder binder, CultureInfo culture, BindingFlags
+    invokeAttr)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr,
+    Binder binder, Object[] parameters, CultureInfo culture)
+    at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder
+    binder, Object[] parameters, CultureInfo culture)
+    --- End of stack trace from previous location ---
+    Non superato
+    FlussiEnergia.Tests.UnitsTests.ToKwh_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    1500, unit: "Wh", expected: 1,5) [< 1 ms]
+    Messaggio di errore:
+    System.ArgumentException : Object of type 'System.Double' cannot be converted to type
+    'System.Nullable`1[System.Decimal]'.
+    Analisi dello stack:
+    at System.RuntimeType.CheckValue(Object& value, Binder binder, CultureInfo culture, BindingFlags
+    invokeAttr)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr,
+    Binder binder, Object[] parameters, CultureInfo culture)
+    at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder
+    binder, Object[] parameters, CultureInfo culture)
+    --- End of stack trace from previous location ---
+    Non superato
+    FlussiEnergia.Tests.UnitsTests.ToKwh_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    1,5, unit: "MWh", expected: 1500) [< 1 ms]
+    Messaggio di errore:
+    System.ArgumentException : Object of type 'System.Int32' cannot be converted to type
+    'System.Nullable`1[System.Decimal]'.
+    Analisi dello stack:
+    at System.RuntimeType.CheckValue(Object& value, Binder binder, CultureInfo culture, BindingFlags
+    invokeAttr)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr,
+    Binder binder, Object[] parameters, CultureInfo culture)
+    at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder
+    binder, Object[] parameters, CultureInfo culture)
+    --- End of stack trace from previous location ---
+    [xUnit.net 00:00:00.19]
+    FlussiEnergia.Tests.UnitsTests.ToKwh_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    1,25, unit: "kWh", expected: 1,25) [FAIL]
+    [xUnit.net 00:00:00.19]
+    FlussiEnergia.Tests.UnitsTests.ToKw_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    -500, unit: "W", expected: -0,5) [FAIL]
+    [xUnit.net 00:00:00.19]
+    FlussiEnergia.Tests.UnitsTests.ToKw_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    750, unit: "W", expected: 0,75) [FAIL]
+    [xUnit.net 00:00:00.19]
+    FlussiEnergia.Tests.UnitsTests.ToKw_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    1,25, unit: "kW", expected: 1,25) [FAIL]
+    Non superato
+    FlussiEnergia.Tests.UnitsTests.ToKwh_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    1,25, unit: "kWh", expected: 1,25) [< 1 ms]
+    Messaggio di errore:
+    System.ArgumentException : Object of type 'System.Double' cannot be converted to type
+    'System.Nullable`1[System.Decimal]'.
+    Analisi dello stack:
+    at System.RuntimeType.CheckValue(Object& value, Binder binder, CultureInfo culture, BindingFlags
+    invokeAttr)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr,
+    Binder binder, Object[] parameters, CultureInfo culture)
+    at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder
+    binder, Object[] parameters, CultureInfo culture)
+    --- End of stack trace from previous location ---
+    Non superato
+    FlussiEnergia.Tests.UnitsTests.ToKw_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    -500, unit: "W", expected: -0,5) [< 1 ms]
+    Messaggio di errore:
+    System.ArgumentException : Object of type 'System.Double' cannot be converted to type
+    'System.Nullable`1[System.Decimal]'.
+    Analisi dello stack:
+    at System.RuntimeType.CheckValue(Object& value, Binder binder, CultureInfo culture, BindingFlags
+    invokeAttr)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr,
+    Binder binder, Object[] parameters, CultureInfo culture)
+    at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder
+    binder, Object[] parameters, CultureInfo culture)
+    --- End of stack trace from previous location ---
+    Non superato
+    FlussiEnergia.Tests.UnitsTests.ToKw_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    750, unit: "W", expected: 0,75) [< 1 ms]
+    Messaggio di errore:
+    System.ArgumentException : Object of type 'System.Double' cannot be converted to type
+    'System.Nullable`1[System.Decimal]'.
+    Analisi dello stack:
+    at System.RuntimeType.CheckValue(Object& value, Binder binder, CultureInfo culture, BindingFlags
+    invokeAttr)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr,
+    Binder binder, Object[] parameters, CultureInfo culture)
+    at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder
+    binder, Object[] parameters, CultureInfo culture)
+    --- End of stack trace from previous location ---
+    Non superato
+    FlussiEnergia.Tests.UnitsTests.ToKw_ConvertsSupportedUnitsAndReturnsNullForUnknownUnits(value:
+    1,25, unit: "kW", expected: 1,25) [< 1 ms]
+    Messaggio di errore:
+    System.ArgumentException : Object of type 'System.Double' cannot be converted to type
+    'System.Nullable`1[System.Decimal]'.
+    Analisi dello stack:
+    at System.RuntimeType.CheckValue(Object& value, Binder binder, CultureInfo culture, BindingFlags
+    invokeAttr)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr,
+    Binder binder, Object[] parameters, CultureInfo culture)
+    at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder
+    binder, Object[] parameters, CultureInfo culture)
+    --- End of stack trace from previous location ---
+
+    Non superato! - Non superati:    17. Superati:    53. Ignorati:     0. Totale:    70. Durata: 51
+    ms - FlussiEnergia.Tests.dll (net10.0)
+    Failed with exit code 1
+
+● Edit
+  └ Edit tests/FlussiEnergia.Tests/UnitsTests.cs
+
+● Run FlussiEnergia unit tests (shell)
+  │ dotnet test tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj --no-restore
+  └ 6 lines…
+
+Aggiunti test xUnit per `Units`: coprono tutte le unità supportate, le conversioni (anche valori negativi e zero) e le unità sconosciute per ciascun metodo. `dotnet test tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj --no-restore` compila e passa: **70 test superati**.
+
+Session exported to: ~/copilot-stryker/analisi-legacy/esperimento/05-02-Units-sessione.md
+
+
+Changes    +121 -29
+AI Credits 0.64 (47s)
+Tokens     ↑ 150.6k (123.5k cached, 27.1k written) • ↓ 3.5k (884 reasoning)
+Resume     copilot --resume=17f48706-31e8-40fb-8fa3-a247eddc8e47
