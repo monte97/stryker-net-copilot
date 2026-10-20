@@ -1,0 +1,47 @@
+
+   _____ _              _               _   _ ______ _______  
+  / ____| |            | |             | \ | |  ____|__   __| 
+ | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |    
+  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |    
+  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |    
+ |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|    
+                   __/ |                                      
+                  |___/                                       
+
+
+Version: 5.0.0
+
+[14:33:25 INF] Stryker will use a max of 4 parallel testsessions.
+[14:33:25 INF] Analysis starting.
+[14:33:25 INF] Using solution configuration/platform 'Debug|Any CPU'.
+[14:33:25 INF] Identifying projects to mutate in FlussiEnergia.slnx. This can take a while.
+[14:33:26 INF] Picking net10.0 for project ~/copilot-stryker/analisi-legacy/src/FlussiEnergia/FlussiEnergia.csproj. 
+[14:33:26 INF] Found project ~/copilot-stryker/analisi-legacy/src/FlussiEnergia/FlussiEnergia.csproj to mutate.
+[14:33:26 INF] Analysis complete.
+[14:33:26 INF] Building solution FlussiEnergia.slnx.
+[14:33:26 INF] Building project FlussiEnergia.slnx using dotnet build FlussiEnergia.slnx -c Debug --property:Platform="Any CPU" (directory ~/copilot-stryker/analisi-legacy.)
+[14:33:29 INF] Number of tests found: 129 for project ~/copilot-stryker/analisi-legacy/src/FlussiEnergia/FlussiEnergia.csproj. Initial test run started.
+[14:33:33 INF] 452 mutants created
+[14:33:33 INF] Capture mutant coverage using 'CoverageBasedTest' mode.
+Hint: by passing "--open-report or -o" the report will open automatically and 
+update the report in real-time.
+[14:33:34 INF] 47    mutants got status CompileError. Reason: Mutant caused compile errors
+[14:33:34 INF] 1     mutants got status NoCoverage.   Reason: Not covered by any test.
+[14:33:34 INF] 46    mutants got status Ignored.      Reason: Removed by block already covered filter
+[14:33:34 INF] 20    mutants got status Ignored.      Reason: Removed by mutate filter
+[14:33:34 INF] 114   total mutants are skipped for the above mentioned reasons
+[14:33:34 INF] 338   total mutants will be tested
+
+
+All mutants have been tested, and your mutation score has been calculated
+…
+Your json report has been generated at:
+file://~/copilot-stryker/analisi-legacy/StrykerOutput/2026-10-20.1
+4-33-25/reports/mutation-report.json
+
+Your html report has been generated at:
+file://~/copilot-stryker/analisi-legacy/StrykerOutput/2026-10-20.1
+4-33-25/reports/mutation-report.html
+You can open it in your browser of choice.
+[14:34:04 INF] Time Elapsed 00:00:39.6187706
+[14:34:04 INF] The final mutation score is 96.76 %
