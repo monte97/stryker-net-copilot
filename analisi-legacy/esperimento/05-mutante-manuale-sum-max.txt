@@ -1,0 +1,2 @@
+[xUnit.net 00:00:00.20]     FlussiEnergia.Tests.WindowCalcTests.Add_NormalizesAndAggregatesAllMetricsAcrossMessages [FAIL]
+Non superato! - Non superati:     1. Superati:   128. Ignorati:     0. Totale:   129. Durata: 61 ms - FlussiEnergia.Tests.dll (net10.0)
