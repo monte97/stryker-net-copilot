@@ -1,0 +1,74 @@
+/ Search (glob)
+  │ "**/FlussiEnergia.Tests.csproj"
+  └ 1 file found
+
+/ Search (glob)
+  │ "**/Enricher.cs"
+  └ 1 file found
+
+/ Search (glob)
+  │ "**/*Enricher*"
+  └ 2 files found
+
+● Read Enricher.cs
+  │ src/FlussiEnergia/Services/Enricher.cs
+  └ 27 lines read
+
+● Read FlussiEnergia.Tests.csproj
+  │ tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj
+  └ 25 lines read
+
+/ Search (glob)
+  │ "tests/FlussiEnergia.Tests/**/*.cs"
+  └ 2 files found
+
+/ Search (grep)
+  │ "\[Fact\]|\[Theory\]|class .*Tests" in *.cs (tests/FlussiEnergia.Tests)
+  └ 16 lines found
+
+● Read MessageParserTests.cs
+  │ tests/FlussiEnergia.Tests/MessageParserTests.cs
+  └ 206 lines read
+
+/ Search (glob)
+  │ "src/FlussiEnergia/{Contracts,Models}/*.cs"
+  └ 3 files found
+
+● Check worktree and repository root (shell)
+  │ git status --short && git rev-parse --show-toplevel
+  └ 4 lines…
+
+● Read Messages.cs
+  │ src/FlussiEnergia/Models/Messages.cs
+  └ 59 lines read
+
+● Read Contracts.cs
+  │ src/FlussiEnergia/Contracts/Contracts.cs
+  └ 22 lines read
+
+● Read Results.cs
+  │ src/FlussiEnergia/Models/Results.cs
+  └ 88 lines read
+
+● Edit
+  └ Create tests/FlussiEnergia.Tests/EnricherTests.cs
+
+● Run the FlussiEnergia xUnit test project (shell)
+  │ dotnet test tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj
+  └ 8 lines…
+
+● Verify the test changes and worktree status (shell)
+  │ git diff --check && git status --short && git diff -- tests/FlussiEnergia.Tests/EnricherTests.cs
+  └ 4 lines…
+
+Aggiunti tre test unitari per `Enricher`: dispositivo sconosciuto, dispositivo inattivo e dispositivo attivo. Verificano esito, identità degli oggetti restituiti e chiamata al registro con l’ID corretto.
+
+`dotnet test tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj` è passato: **73 test superati, 0 falliti**.
+
+Session exported to: ~/copilot-stryker/analisi-legacy/esperimento/05-03-Enricher-sessione.md
+
+
+Changes    +71 -0
+AI Credits 0.38 (36s)
+Tokens     ↑ 144.0k (132.4k cached, 11.6k written) • ↓ 2.1k (507 reasoning)
+Resume     copilot --resume=b3f06794-2a2e-4516-bc06-93c17b707f78
