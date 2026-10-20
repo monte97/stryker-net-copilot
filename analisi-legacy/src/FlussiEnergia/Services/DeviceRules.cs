@@ -10,6 +10,8 @@ public class RuleSet
     public decimal SpikeFactor { get; init; }
     public int BaselineWindows { get; init; }
     public int MaxGapWindows { get; init; }
+    // 0 = regola spenta.
+    public int PowerLossWindows { get; init; }
 }
 
 // Regole di anomalia per tipo di dispositivo. I valori vengono dalla configurazione
@@ -26,12 +28,12 @@ public class DeviceRules
         [DeviceType.Inverter] = new RuleSet
         {
             MaxTempC = 85m, MaxPowerKw = 100m, MinVoltageV = 200m,
-            SpikeFactor = 2.5m, BaselineWindows = 8, MaxGapWindows = 1
+            SpikeFactor = 2.5m, BaselineWindows = 8, MaxGapWindows = 1, PowerLossWindows = 4
         },
         [DeviceType.Hvac] = new RuleSet
         {
             MaxTempC = 60m, MaxPowerKw = 30m, MinVoltageV = 207m,
-            SpikeFactor = 4m, BaselineWindows = 4, MaxGapWindows = 4
+            SpikeFactor = 4m, BaselineWindows = 4, MaxGapWindows = 4, PowerLossWindows = 2
         }
     };
 
@@ -69,6 +71,16 @@ public class DeviceRules
                 var baseline = windows.Skip(i - rs.BaselineWindows).Take(rs.BaselineWindows).Average(x => x.EnergyKwh);
                 if (baseline > 0 && w.EnergyKwh > baseline * rs.SpikeFactor)
                     result.Add(New(w, AnomalyKind.EnergySpike, $"energia {w.EnergyKwh} kWh contro una media di {baseline:0.###}"));
+            }
+
+            // Potenza media a zero per finestre consecutive: segnalata una volta, quando si raggiunge la soglia.
+            if (rs.PowerLossWindows > 0)
+            {
+                var zeroRun = 0;
+                for (var j = i; j >= 0 && windows[j].AvgPowerKw == 0m; j--)
+                    zeroRun++;
+                if (zeroRun == rs.PowerLossWindows)
+                    result.Add(New(w, AnomalyKind.PowerLoss, $"potenza a zero da {zeroRun} finestre"));
             }
 
             if (i > 0)

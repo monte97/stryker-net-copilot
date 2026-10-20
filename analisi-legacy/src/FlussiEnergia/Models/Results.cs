@@ -23,7 +23,8 @@ public enum AnomalyKind
     Overpower,
     Undervoltage,
     EnergySpike,
-    DataGap
+    DataGap,
+    PowerLoss
 }
 
 public class Anomaly
