@@ -146,6 +146,22 @@ public class RowMapperTests
         Assert.Equal(101, merged.AvgPowerW);
     }
 
+    [Fact]
+    public void Merge_WeightsPowerByMessageCountInsteadOfUsingSimpleOrEqualWeights()
+    {
+        var rows = new[]
+        {
+            Row("duplicate", "device-1", "2026-03-01T10:00:00Z",
+                avgPowerW: 100, messages: 1),
+            Row("duplicate", "device-1", "2026-03-01T10:00:00Z",
+                avgPowerW: 101, messages: 3)
+        };
+
+        var merged = Assert.Single(RowMapper.Merge(rows));
+
+        Assert.Equal(101, merged.AvgPowerW);
+    }
+
     private static WindowRow Row(
         string key,
         string deviceId,

@@ -133,6 +133,37 @@ public class BillingCalcTests
         Assert.Equal(1.01m, bill.CostEur);
     }
 
+    [Theory]
+    [InlineData("2026-03-29T01:30:00Z", "2026-03-29T03:30:00")]
+    [InlineData("2026-10-25T01:30:00Z", "2026-10-25T02:30:00")]
+    public void Build_UsesItalyLocalTimeAcrossDstTransitions(
+        string utcStart,
+        string localStart)
+    {
+        var tariffs = new TestTariffProvider(
+            prices: new Dictionary<TariffBand, decimal>
+            {
+                [TariffBand.F1] = 1m,
+                [TariffBand.F2] = 2m,
+                [TariffBand.F3] = 3m
+            });
+        var calc = new BillingCalc(tariffs);
+        var utc = DateTimeOffset.Parse(utcStart);
+        var local = TimeZoneInfo.ConvertTime(
+            utc,
+            TimeZoneInfo.FindSystemTimeZoneById("Europe/Rome"));
+
+        var bill = calc.Build(
+            "site-a",
+            DateOnly.FromDateTime(local.DateTime),
+            "Europe/Rome",
+            new[] { Window("site-a", "device-a", utcStart, 1m) });
+
+        Assert.Equal(DateTime.Parse(localStart), local.DateTime);
+        Assert.Equal(1m, bill.TotalKwh);
+        Assert.Equal(1, bill.Windows);
+    }
+
     [Fact]
     public void Build_ReturnsEmptyBillAndDoesNotRequestPricesWhenNoRowsMatch()
     {

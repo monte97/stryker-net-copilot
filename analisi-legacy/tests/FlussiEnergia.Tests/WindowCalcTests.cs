@@ -77,6 +77,61 @@ public class WindowCalcTests
     }
 
     [Fact]
+    public void Add_KeepsHighestTemperatureAndLowestVoltageWithinTheMessage()
+    {
+        var calc = new WindowCalc();
+
+        Assert.True(calc.Add(Enriched(
+            "2026-03-01T10:05:00Z",
+            Read(Metric.Temperature, 10m, "C"),
+            Read(Metric.Temperature, 25m, "C"),
+            Read(Metric.Voltage, 230m, "V"),
+            Read(Metric.Voltage, 218m, "V"))));
+
+        var result = Assert.Single(calc.Snapshot());
+        Assert.Equal(25m, result.MaxTempC);
+        Assert.Equal(218m, result.MinVoltageV);
+    }
+
+    [Fact]
+    public void Add_KeepsHighestTemperatureAndLowestVoltageAcrossMessages()
+    {
+        var calc = new WindowCalc();
+
+        Assert.True(calc.Add(Enriched(
+            "2026-03-01T10:05:00Z",
+            Read(Metric.Temperature, 20m, "C"),
+            Read(Metric.Voltage, 220m, "V"))));
+        Assert.True(calc.Add(Enriched(
+            "2026-03-01T10:10:00Z",
+            Read(Metric.Temperature, 35m, "C"),
+            Read(Metric.Voltage, 210m, "V"))));
+
+        var result = Assert.Single(calc.Snapshot());
+        Assert.Equal(35m, result.MaxTempC);
+        Assert.Equal(210m, result.MinVoltageV);
+    }
+
+    [Fact]
+    public void Add_DoesNotReplaceExistingExtremesWhenLaterMessagesAreLower()
+    {
+        var calc = new WindowCalc();
+
+        Assert.True(calc.Add(Enriched(
+            "2026-03-01T10:05:00Z",
+            Read(Metric.Temperature, 35m, "C"),
+            Read(Metric.Voltage, 210m, "V"))));
+        Assert.True(calc.Add(Enriched(
+            "2026-03-01T10:10:00Z",
+            Read(Metric.Temperature, 20m, "C"),
+            Read(Metric.Voltage, 220m, "V"))));
+
+        var result = Assert.Single(calc.Snapshot());
+        Assert.Equal(35m, result.MaxTempC);
+        Assert.Equal(210m, result.MinVoltageV);
+    }
+
+    [Fact]
     public void Add_SeparatesDevicesAndWindowsAndOnlyCountsMessagesWithUsableReadings()
     {
         var calc = new WindowCalc();
@@ -187,6 +242,27 @@ public class WindowCalcTests
         Assert.Equal(3m, remaining.EnergyKwh);
         Assert.Single(calc.Drain(DateTimeOffset.Parse("2026-03-01T10:30:00Z")));
         Assert.Empty(calc.Snapshot());
+    }
+
+    [Fact]
+    public void Drain_OrdersDifferentClosedWindowsFromOldestToNewest()
+    {
+        var calc = new WindowCalc();
+        calc.Add(Enriched(
+            "2026-03-01T10:15:00Z",
+            deviceId: "device-new",
+            Read(Metric.Energy, 2m, "kWh")));
+        calc.Add(Enriched(
+            "2026-03-01T10:00:00Z",
+            deviceId: "device-old",
+            Read(Metric.Energy, 1m, "kWh")));
+
+        var drained = calc.Drain(DateTimeOffset.Parse("2026-03-01T10:30:00Z"));
+
+        Assert.Collection(
+            drained,
+            first => Assert.Equal("device-old", first.DeviceId),
+            second => Assert.Equal("device-new", second.DeviceId));
     }
 
     private static EnrichedMessage Enriched(

@@ -1,0 +1,206 @@
+● Auto selected MAI Code 2 Flash because it was the best choice out of the models available in your
+  plan.
+
+Faccio prima il punto sul progetto e sui test esistenti, poi aggiungo casi mirati e una run Stryker.
+
+/ Search (glob)
+  │ "src/FlussiEnergia/**/*"
+  └ 48 files found
+
+/ Search (glob)
+  │ "*"
+  └ 232 files found
+
+/ Search (glob)
+  │ "tests/FlussiEnergia.Tests/**/*"
+  └ 128 files found
+
+● Read WindowCalcTests.cs
+  │ tests/FlussiEnergia.Tests/WindowCalcTests.cs
+  └ 219 lines read
+
+● Read DeviceRulesTests.cs
+  │ tests/FlussiEnergia.Tests/DeviceRulesTests.cs
+  └ 245 lines read
+
+● Read EnricherTests.cs
+  │ tests/FlussiEnergia.Tests/EnricherTests.cs
+  └ 70 lines read
+
+● Read BillingCalcTests.cs
+  │ tests/FlussiEnergia.Tests/BillingCalcTests.cs
+  └ 196 lines read
+
+● Read MessageParserTests.cs
+  │ tests/FlussiEnergia.Tests/MessageParserTests.cs
+  └ 206 lines read
+
+● Read UnitsTests.cs
+  │ tests/FlussiEnergia.Tests/UnitsTests.cs
+  └ 91 lines read
+
+● Read RowMapperTests.cs
+  │ tests/FlussiEnergia.Tests/RowMapperTests.cs
+  └ 170 lines read
+
+● Read BatchProcessorTests.cs
+  │ tests/FlussiEnergia.Tests/BatchProcessorTests.cs
+  └ 231 lines read
+
+● Read DailyJobTests.cs
+  │ tests/FlussiEnergia.Tests/DailyJobTests.cs
+  └ 164 lines read
+
+● Check worktree changes (shell)
+  │ git --no-pager status --short
+  └ 2 lines…
+
+● Run baseline xUnit suite (shell)
+  │ dotnet test --no-restore
+  └ 6 lines…
+
+La suite base è verde. Ora uso la configurazione Stryker e i report esistenti per individuare i mutanti ancora viventi anziché aggiungere test generici.
+
+● Read stryker-config.json
+  └ 11 lines read
+
+● Read 05-RISULTATI.md
+  │ esperimento/05-RISULTATI.md
+  └ 91 lines read
+
+● Read WindowCalc.cs
+  │ src/FlussiEnergia/Services/WindowCalc.cs
+  └ 117 lines read
+
+● Read DeviceRules.cs
+  │ src/FlussiEnergia/Services/DeviceRules.cs
+  └ 92 lines read
+
+● Read Units.cs
+  │ src/FlussiEnergia/Services/Units.cs
+  └ 36 lines read
+
+● Read MessageParser.cs
+  │ src/FlussiEnergia/Services/MessageParser.cs
+  └ 174 lines read
+
+● Restore tools and run baseline mutation testing (shell)                                        23s
+  │ dotnet tool restore && dotnet stryker
+  └ 55 lines…
+
+● List surviving and uncovered mutants (shell)
+  │ python3 - <<'PY'
+  │ import json, glob
+  │ p=sorted(glob.glob('StrykerOutput/*/reports/mutation-report.json'))[-1]
+  │ d=json.load(open(p))
+  │ print(p)…
+  └ 26 lines…
+
+● Print concise surviving mutant locations (shell)
+  │ python3 - <<'PY'
+  │ import json, glob
+  │ p=sorted(glob.glob('StrykerOutput/*/reports/mutation-report.json'))[-1]
+  │ d=json.load(open(p))
+  │ for path,f in d['files'].items():…
+  └ 18 lines…
+
+● Read RowMapper.cs
+  │ src/FlussiEnergia/Services/RowMapper.cs
+  └ 65 lines read
+
+● Read BillingCalc.cs
+  │ src/FlussiEnergia/Services/BillingCalc.cs
+  └ 63 lines read
+
+● Read BatchProcessor.cs
+  │ src/FlussiEnergia/Services/BatchProcessor.cs
+  └ L35:115 (76 lines read)
+
+● Read DailyJob.cs
+  │ src/FlussiEnergia/Services/DailyJob.cs
+  └ 44 lines read
+
+Ho individuato i buchi effettivi: confine della deduplica, base energia nulla, pesi dei messaggi, estremi temperatura/tensione e orario locale italiano. Li copro con dati che rendono distinguibili il comportamento corretto e i mutanti.
+
+● Edit
+  │ Edit tests/FlussiEnergia.Tests/BatchProcessorTests.cs
+  │ Edit tests/FlussiEnergia.Tests/DeviceRulesTests.cs
+  │ Edit tests/FlussiEnergia.Tests/WindowCalcTests.cs
+  │ Edit tests/FlussiEnergia.Tests/RowMapperTests.cs
+  └ Edit tests/FlussiEnergia.Tests/BillingCalcTests.cs
+
+● Edit
+  └ Edit tests/FlussiEnergia.Tests/BillingCalcTests.cs
+
+● Edit
+  └ Edit tests/FlussiEnergia.Tests/BillingCalcTests.cs
+
+● Edit
+  └ Edit tests/FlussiEnergia.Tests/BillingCalcTests.cs
+
+● Run enhanced xUnit suite (shell)
+  │ dotnet test --no-restore
+  └ 6 lines…
+
+I nuovi test passano (135). Rilancio Stryker per verificare quanti sopravvissuti vengono eliminati e distinguere gli equivalenti.
+
+● Run final mutation testing iteration (shell)                                                   19s
+  │ dotnet stryker
+  └ 51 lines…
+
+● Inspect remaining survivors after enhanced tests (shell)
+  │ python3 - <<'PY'
+  │ import json, glob
+  │ p=sorted(glob.glob('StrykerOutput/*/reports/mutation-report.json'))[-1]
+  │ d=json.load(open(p))
+  │ print(p)…
+  └ 15 lines…
+
+Rimangono pochi casi. Due test aggiuntivi useranno valori successivi inferiori/superiori per colpire i mutanti condizionali sugli estremi, più finestre di orario diverso per l’ordinamento in `Drain`.
+
+● Edit
+  └ Edit tests/FlussiEnergia.Tests/WindowCalcTests.cs
+
+● Edit
+  └ Edit tests/FlussiEnergia.Tests/WindowCalcTests.cs
+
+/ Search (grep)
+  │ "public void Drain_|private static EnrichedMessage"
+  │ (tests/FlussiEnergia.Tests/WindowCalcTests.cs)
+  └ 3 lines found
+
+● Read WindowCalcTests.cs
+  │ tests/FlussiEnergia.Tests/WindowCalcTests.cs
+  └ L209:246 (37 lines read)
+
+● Edit
+  └ Edit tests/FlussiEnergia.Tests/WindowCalcTests.cs
+
+● Run enhanced tests and final Stryker verification (shell)                                      20s
+  │ dotnet test --no-restore && dotnet stryker
+  └ 58 lines…
+
+● Get final remaining mutant classifications (shell)
+  │ python3 - <<'PY'
+  │ import json, glob
+  │ p=sorted(glob.glob('StrykerOutput/*/reports/mutation-report.json'))[-1]
+  │ d=json.load(open(p))
+  │ print(p)…
+  └ 11 lines…
+
+Aumentati i test da 129 a **137**: tutti verdi.
+
+**Stryker finale: 99,10%** (`StrykerOutput/2026-11-26.15-15-33/reports/mutation-report.json`).
+
+Mutanti equivalenti residui:
+- `BatchProcessor.cs:43`: testo di fallback mai raggiunto perché `Parse` imposta sempre `error` quando restituisce `null`.
+- `WindowCalc.cs:50`: `energy.Count >= 0` include liste vuote, ma la somma è zero e lo stato resta invariato.
+- `WindowCalc.cs:61`: `power.Count >= 0` include liste vuote, senza modificare somme o conteggi.
+
+Session exported to: ~/copilot-stryker/analisi-legacy/esperimento/07-sessione.md
+
+
+Changes    +146 -4
+AI Credits 2.87 (4m 1s)
+Tokens     ↑ 1.1m (980.5k cached) • ↓ 8.4k (2.0k reasoning)
+Resume     copilot --resume=4caa1634-95b9-409a-9f0d-916fb60a9fea

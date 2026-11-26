@@ -111,6 +111,19 @@ public class BatchProcessorTests
     }
 
     [Fact]
+    public void Process_RetainsAMessageIdWhenDeduplicationCapacityIsOne()
+    {
+        var processor = CreateProcessor(Now, dedupCapacity: 1);
+
+        var first = processor.Process(new[] { Payload("boundary", Now) });
+        var duplicate = processor.Process(new[] { Payload("boundary", Now) });
+
+        Assert.Equal(1, first.Accepted);
+        Assert.Equal(1, duplicate.Duplicates);
+        Assert.Equal(0, duplicate.Accepted);
+    }
+
+    [Fact]
     public void Process_EvictsOldestIdsWhenDeduplicationCapacityIsExceeded()
     {
         var processor = CreateProcessor(Now, dedupCapacity: 1);
