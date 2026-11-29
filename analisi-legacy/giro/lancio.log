@@ -1,2 +1,3 @@
 partenza: 96.72% (11 vivi)
 giro 1: 96.72% -> 98.51%, test None, controlli {'test_verdi': True, 'test': None, 'src_intatto': True, 'righe_tolte': 0, 'stryker_disable': 0}, ['Changes    +63 -0', 'AI Credits 0.89 (50s)']
+giro 2: controllo fallito, test None, controlli {'test_verdi': True, 'test': None, 'src_intatto': True, 'righe_tolte': 11, 'stryker_disable': 0}, ['Changes    +19 -11', 'AI Credits 0.9 (57s)']

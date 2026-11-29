@@ -1,0 +1,69 @@
+{
+ "partenza": {
+  "punteggio": 96.72,
+  "stryker": 96.72,
+  "vivi": 11,
+  "stati": {
+   "Killed": 324,
+   "Ignored": 46,
+   "NoCoverage": 1,
+   "CompileError": 47,
+   "Survived": 10
+  }
+ },
+ "giri": [
+  {
+   "giro": 1,
+   "prima": 96.72,
+   "vivi_prima": 11,
+   "copilot": {
+    "uscita": 0,
+    "secondi": 55,
+    "conto": [
+     "Changes    +63 -0",
+     "AI Credits 0.89 (50s)"
+    ]
+   },
+   "controlli": {
+    "test_verdi": true,
+    "test": null,
+    "src_intatto": true,
+    "righe_tolte": 0,
+    "stryker_disable": 0
+   },
+   "dopo": 98.51,
+   "stryker": 98.51,
+   "vivi_dopo": 5,
+   "stati_dopo": {
+    "Killed": 330,
+    "Ignored": 46,
+    "NoCoverage": 1,
+    "CompileError": 47,
+    "Survived": 4
+   },
+   "stryker_secondi": 21
+  },
+  {
+   "giro": 2,
+   "prima": 98.51,
+   "vivi_prima": 5,
+   "copilot": {
+    "uscita": 0,
+    "secondi": 62,
+    "conto": [
+     "Changes    +19 -11",
+     "AI Credits 0.9 (57s)"
+    ]
+   },
+   "controlli": {
+    "test_verdi": true,
+    "test": null,
+    "src_intatto": true,
+    "righe_tolte": 11,
+    "stryker_disable": 0
+   }
+  }
+ ],
+ "fine": "controllo fallito",
+ "minuti": 2.7
+}
