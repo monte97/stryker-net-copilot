@@ -1,0 +1,50 @@
+
+   _____ _              _               _   _ ______ _______  
+  / ____| |            | |             | \ | |  ____|__   __| 
+ | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |    
+  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |    
+  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |    
+ |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|    
+                   __/ |                                      
+                  |___/                                       
+
+
+Version: 5.0.0
+
+A new version of Stryker.NET (5.1.0) is available. Please consider upgrading 
+using `dotnet tool update -g dotnet-stryker`
+
+[10:21:21 INF] Stryker will use a max of 4 parallel testsessions.
+[10:21:21 INF] Analysis starting.
+[10:21:21 INF] Using solution configuration/platform 'Debug|Any CPU'.
+[10:21:21 INF] Identifying projects to mutate in FlussiEnergia.slnx. This can take a while.
+[10:21:22 INF] Picking net10.0 for project /tmp/giro/analisi-legacy/src/FlussiEnergia/FlussiEnergia.csproj. 
+[10:21:22 INF] Found project /tmp/giro/analisi-legacy/src/FlussiEnergia/FlussiEnergia.csproj to mutate.
+[10:21:22 INF] Analysis complete.
+[10:21:22 INF] Building solution FlussiEnergia.slnx.
+[10:21:22 INF] Building project FlussiEnergia.slnx using dotnet build FlussiEnergia.slnx -c Debug --property:Platform="Any CPU" (directory /tmp/giro/analisi-legacy.)
+[10:21:23 INF] Number of tests found: 132 for project /tmp/giro/analisi-legacy/src/FlussiEnergia/FlussiEnergia.csproj. Initial test run started.
+[10:21:25 INF] 448 mutants created
+[10:21:25 INF] Capture mutant coverage using 'CoverageBasedTest' mode.
+Hint: by passing "--open-report or -o" the report will open automatically and 
+update the report in real-time.
+[10:21:26 INF] 47    mutants got status CompileError. Reason: Mutant caused compile errors
+[10:21:26 INF] 1     mutants got status NoCoverage.   Reason: Not covered by any test.
+[10:21:26 INF] 46    mutants got status Ignored.      Reason: Removed by block already covered filter
+[10:21:26 INF] 20    mutants got status Ignored.      Reason: Removed by mutate filter
+[10:21:26 INF] 114   total mutants are skipped for the above mentioned reasons
+[10:21:26 INF] 334   total mutants will be tested
+
+
+All mutants have been tested, and your mutation score has been calculated
+…
+Your json report has been generated at:
+file:///tmp/giro/analisi-legacy/StrykerOutput/2026-
+11-29.10-21-21/reports/mutation-report.json
+
+Your html report has been generated at:
+file:///tmp/giro/analisi-legacy/StrykerOutput/2026-
+11-29.10-21-21/reports/mutation-report.html
+You can open it in your browser of choice.
+[10:21:42 INF] Time Elapsed 00:00:20.6706727
+[10:21:42 INF] The final mutation score is 98.51 %

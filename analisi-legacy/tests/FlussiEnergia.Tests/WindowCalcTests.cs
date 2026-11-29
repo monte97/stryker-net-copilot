@@ -77,6 +77,27 @@ public class WindowCalcTests
     }
 
     [Fact]
+    public void Add_KeepsTemperatureMaximumAndVoltageMinimumAcrossReadingsAndMessages()
+    {
+        var calc = new WindowCalc();
+        calc.Add(Enriched(
+            "2026-03-01T10:01:00Z",
+            Read(Metric.Temperature, 20m, "C"),
+            Read(Metric.Temperature, 10m, "C"),
+            Read(Metric.Voltage, 220m, "V"),
+            Read(Metric.Voltage, 230m, "V")));
+        calc.Add(Enriched(
+            "2026-03-01T10:02:00Z",
+            Read(Metric.Temperature, 15m, "C"),
+            Read(Metric.Voltage, 240m, "V")));
+
+        var aggregate = Assert.Single(calc.Snapshot());
+
+        Assert.Equal(20m, aggregate.MaxTempC);
+        Assert.Equal(220m, aggregate.MinVoltageV);
+    }
+
+    [Fact]
     public void Add_SeparatesDevicesAndWindowsAndOnlyCountsMessagesWithUsableReadings()
     {
         var calc = new WindowCalc();

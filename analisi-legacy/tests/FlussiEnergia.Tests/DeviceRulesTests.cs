@@ -131,6 +131,12 @@ public class DeviceRulesTests
 
         Assert.Empty(rules.Check(DeviceType.Meter, new[]
         {
+            Window(energy: 0m),
+            Window(energy: 0m),
+            Window(energy: 1m)
+        }));
+        Assert.Empty(rules.Check(DeviceType.Meter, new[]
+        {
             Window(energy: 100m),
             Window(energy: 0m),
             Window(energy: 100m)

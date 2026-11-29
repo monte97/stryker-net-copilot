@@ -1,0 +1,44 @@
+2026-11-29T09:20:27.013Z [INFO] Shell completions: no writable completion directory found for zsh, skipping
+2026-11-29T09:20:27.013Z [INFO] [rust:rt_managed_settings_ingest] [managedSettings] device MDM: no policy present on this device
+2026-11-29T09:20:27.013Z [INFO] [rust:rt_managed_settings_ingest] [managedSettings] server policy fetch skipped: no authenticated GitHub host available
+2026-11-29T09:20:27.014Z [INFO] [rust:rt_managed_settings_ingest] [managedSettings] effective policy resolved: source=none, bypassDisabled=false, serverFetchFailed=false, policyHelperConfigured=false, policyHelperAuthority=none, deviceLoadFailed=false, policyHelperFailed=false, policyHelperFailClosed=false, policyHelperContributedSandbox=false
+2026-11-29T09:20:27.146Z [WARNING] [rust:rt_network::tls_certs] Ignoring distrusted eMudhra trust anchor
+2026-11-29T09:20:28.947Z [INFO] [rust:rt_managed_settings_ingest] [managedSettings] device MDM: no policy present on this device
+2026-11-29T09:20:28.948Z [INFO] [rust:rt_managed_settings_ingest] [managedSettings] server policy: none for this account (404: no configured policy) from https://github.com
+2026-11-29T09:20:28.948Z [INFO] [rust:rt_managed_settings_ingest] [managedSettings] effective policy resolved: source=none, bypassDisabled=false, serverFetchFailed=false, policyHelperConfigured=false, policyHelperAuthority=none, deviceLoadFailed=false, policyHelperFailed=false, policyHelperFailClosed=false, policyHelperContributedSandbox=false
+2026-11-29T09:20:28.960Z [INFO] Session indexing debug: SESSION_INDEXING=true, repository=undefined
+2026-11-29T09:20:28.971Z [INFO] [rust:permission_configuration_runtime::implementation] [managedSettings] applied: no bypass restriction in force (managed policy absent)
+2026-11-29T09:20:28.972Z [INFO] [rust:permission_configuration_runtime::implementation] [managedSettings] applied: no bypass restriction in force (managed policy absent)
+2026-11-29T09:20:28.972Z [WARNING] [rust:copilot_runtime::session::api_session_options_update] Failed to reload managed hooks after enabling managed settings {"error":"no hook session for session id f3fcaa8a-68fb-43ea-bfe3-9fc61600f748"}
+2026-11-29T09:20:28.973Z [INFO] [rust:native_managed_settings::implementation] [managedSettings] self-fetch starting for account (device)
+2026-11-29T09:20:28.973Z [INFO] [rust:rt_managed_settings_ingest] [managedSettings] device MDM: no policy present on this device
+2026-11-29T09:20:28.973Z [INFO] [rust:rt_managed_settings_ingest] [managedSettings] server policy fetch skipped: no authenticated GitHub host available
+2026-11-29T09:20:28.973Z [INFO] [rust:rt_managed_settings_ingest] [managedSettings] effective policy resolved: source=none, bypassDisabled=false, serverFetchFailed=false, policyHelperConfigured=false, policyHelperAuthority=none, deviceLoadFailed=false, policyHelperFailed=false, policyHelperFailClosed=false, policyHelperContributedSandbox=false
+2026-11-29T09:20:28.973Z [INFO] [rust:permission_configuration_runtime::implementation] [managedSettings] applied: no bypass restriction in force (managed policy absent)
+2026-11-29T09:20:28.975Z [INFO] [rust:native_managed_settings::implementation] [managedSettings] self-fetch complete for (device): bypassDisabled=false, serverFetchFailed=false, serverResolution=Live, serverRetryableFailure=false, deviceLoadFailed=false
+2026-11-29T09:20:28.975Z [WARNING] [rust:events_engine::host_delivery] event was not delivered to its registered session host {"error":"GenericFailure, no session host is registered for session f3fcaa8a-68fb-43ea-bfe3-9fc61600f748"}
+2026-11-29T09:20:28.991Z [WARNING] [rust:standalone_host::standalone::lifecycle] failed to load the SDK session model catalog {"error":"GenericFailure, Session was not created with authentication info or custom provider"}
+2026-11-29T09:20:28.991Z [INFO] [rust:permission_configuration_runtime::implementation] [managedSettings] applied: no bypass restriction in force (managed policy absent)
+2026-11-29T09:20:28.991Z [WARNING] [rust:standalone_host::standalone::managed_plugins::maintenance] Plugin maintenance failed {"error":"Managed settings have not been resolved for session f3fcaa8a-68fb-43ea-bfe3-9fc61600f748"}
+2026-11-29T09:20:28.991Z [INFO] [rust:native_managed_settings::implementation] [managedSettings] self-fetch starting for account https://github.com/monte97
+2026-11-29T09:20:28.992Z [INFO] [rust:rt_managed_settings_ingest] [managedSettings] device MDM: no policy present on this device
+2026-11-29T09:20:28.992Z [INFO] [rust:rt_managed_settings_ingest] [managedSettings] confirmed no policy served from fresh cache (age 47ms) from https://github.com
+2026-11-29T09:20:28.992Z [INFO] [rust:rt_managed_settings_ingest] [managedSettings] effective policy resolved: source=none, bypassDisabled=false, serverFetchFailed=false, policyHelperConfigured=false, policyHelperAuthority=none, deviceLoadFailed=false, policyHelperFailed=false, policyHelperFailClosed=false, policyHelperContributedSandbox=false
+2026-11-29T09:20:28.992Z [INFO] [rust:permission_configuration_runtime::implementation] [managedSettings] applied: no bypass restriction in force (managed policy absent)
+2026-11-29T09:20:28.992Z [INFO] [rust:otel] OTel session policy applied
+2026-11-29T09:20:28.992Z [INFO] [rust:native_managed_settings::implementation] [managedSettings] self-fetch complete for https://github.com/monte97: bypassDisabled=false, serverFetchFailed=false, serverResolution=FreshCache, serverRetryableFailure=false, deviceLoadFailed=false
+2026-11-29T09:20:28.993Z [INFO] [rust:copilot_sdk] hosting copilot runtime in-process (FFI)
+2026-11-29T09:20:28.993Z [INFO] [rust:copilot_sdk] copilot CLI client ready {"pid":"None"}
+2026-11-29T09:20:28.998Z [INFO] Starting Copilot CLI: 1.0.116
+2026-11-29T09:20:28.998Z [INFO] Node.js version: v24.22.3
+2026-11-29T09:20:31.225Z [WARNING] [rust:copilot_runtime::session::native_message_turn] turn model is in neither the picker nor the unfiltered catalog, nor the session's excluded-model capture; falling back to default capabilities and the chat-completions wire {"model":"auto","latest_model_list_fetch_succeeded":true,"picker_models":0,"unfiltered_models":21,"catalog_only_models":4}
+2026-11-29T09:20:37.126Z [INFO] [rust:rt_login_shell_env] login_shell_env_outcome {"outcome":"captured","shell":"/bin/bash","elapsed_ms":33,"names_added":0,"names_changed":0,"path_entries_before":24,"path_entries_after":21,"path_entries_added":0,"path_front_changed":false,"path_front_before":"~/.asdf/plugins/nodejs/shims","path_front_after":"~/.asdf/plugins/nodejs/shims"}
+2026-11-29T09:20:48.560Z [INFO] Successfully downloaded package, restart to update to version 1.0.117
+2026-11-29T09:20:48.560Z [INFO] Downloading updated darwin-arm64 binary...
+2026-11-29T09:21:19.287Z [INFO] [rust:rt_tgrep] tgrep status changed {"status":"server-not-running"}
+2026-11-29T09:21:19.591Z [INFO] Successfully updated binary
+2026-11-29T09:21:19.608Z [WARNING] [rust:copilot_sdk::jsonrpc] received response for unknown request id {"request_id":"22"}
+2026-11-29T09:21:20.128Z [INFO] [rust:copilot_sdk] stopping CLI process {"pid":"None"}
+2026-11-29T09:21:20.129Z [INFO] [rust:copilot_sdk] CLI process stopped {"pid":"None","errors":0}
+2026-11-29T09:21:20.129Z [INFO] [rust:copilot_sdk] stopping CLI process {"pid":"None"}
+2026-11-29T09:21:20.129Z [INFO] [rust:copilot_sdk] CLI process stopped {"pid":"None","errors":0}
