@@ -1,0 +1,8 @@
+  Individuazione dei progetti da ripristinare...
+  Tutti i progetti sono aggiornati per il ripristino.
+  FlussiEnergia -> /tmp/giro/analisi-legacy/src/FlussiEnergia/bin/Debug/net10.0/FlussiEnergia.dll
+  FlussiEnergia.Tests -> /tmp/giro/analisi-legacy/tests/FlussiEnergia.Tests/bin/Debug/net10.0/FlussiEnergia.Tests.dll
+Esecuzione dei test per /tmp/giro/analisi-legacy/tests/FlussiEnergia.Tests/bin/Debug/net10.0/FlussiEnergia.Tests.dll (.NETCoreApp,Version=v10.0)
+Un totale di 1 file di test corrisponde al criterio specificato.
+
+Superato!     - Non superati:     0. Superati:   133. Ignorati:     0. Totale:   133. Durata: 46 ms - FlussiEnergia.Tests.dll (net10.0)

@@ -10,24 +10,32 @@ public class BatchProcessorTests
     private static readonly DateTimeOffset Now = DateTimeOffset.Parse("2026-03-01T10:00:00Z");
 
     [Fact]
-    public void Process_CountsMalformedAndFuturePayloadsAndReportsErrors()
+    public void Process_ReportsParserErrorForMalformedPayload()
+    {
+        var processor = CreateProcessor(Now);
+
+        var stats = processor.Process(new[] { "{" });
+
+        Assert.Equal(1, stats.Received);
+        Assert.Equal(0, stats.Accepted);
+        Assert.Equal(1, stats.Invalid);
+        Assert.Equal(new[] { "json non valido" }, stats.Errors);
+    }
+
+    [Fact]
+    public void Process_ReportsErrorForFuturePayload()
     {
         var processor = CreateProcessor(Now);
 
         var stats = processor.Process(new[]
         {
-            "{",
             Payload("future", Now.Add(BatchProcessor.MaxClockSkew).AddTicks(1))
         });
 
-        Assert.Equal(2, stats.Received);
+        Assert.Equal(1, stats.Received);
         Assert.Equal(0, stats.Accepted);
-        Assert.Equal(2, stats.Invalid);
-        Assert.Equal(new[]
-        {
-            "json non valido",
-            "future: timestamp nel futuro"
-        }, stats.Errors);
+        Assert.Equal(1, stats.Invalid);
+        Assert.Equal(new[] { "future: timestamp nel futuro" }, stats.Errors);
     }
 
     [Fact]

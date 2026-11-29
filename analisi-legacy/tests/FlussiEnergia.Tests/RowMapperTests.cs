@@ -152,9 +152,9 @@ public class RowMapperTests
         var rows = new[]
         {
             Row("duplicate", "device-1", "2026-03-01T10:00:00Z",
-                avgPowerW: 80, messages: 3),
+                avgPowerW: 100, messages: 1),
             Row("duplicate", "device-1", "2026-03-01T10:00:00Z",
-                avgPowerW: 100, messages: 1)
+                avgPowerW: 80, messages: 3)
         };
 
         var merged = Assert.Single(RowMapper.Merge(rows));

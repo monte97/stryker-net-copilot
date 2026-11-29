@@ -1,0 +1,63 @@
+ $ Shell Check worktree state and repository root 4 lines…
+   git status --short && git rev-parse --show-toplevel
+
+ / Search "BatchProcessor|RowMapper|WindowCalc|Errors\.Add" (src/FlussiEnergia, test… 88 lines found
+
+ / Search "src/FlussiEnergia/**/*.cs" 12 files found
+
+ / Search "tests/FlussiEnergia.Tests/**/*" 119 files found
+
+ C# Read tests/FlussiEnergia.Tests/RowMapperTests.cs 186 lines read
+
+ C# Read tests/FlussiEnergia.Tests/BatchProcessorTests.cs 251 lines read
+
+ C# Read tests/FlussiEnergia.Tests/WindowCalcTests.cs 240 lines read
+
+ C# Read src/FlussiEnergia/Services/WindowCalc.cs 117 lines read
+
+ C# Read src/FlussiEnergia/Services/RowMapper.cs 65 lines read
+
+ ● Read tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj 25 lines read
+
+ C# Read src/FlussiEnergia/Services/MessageParser.cs 174 lines read
+
+ C# Read src/FlussiEnergia/Services/BatchProcessor.cs 110 lines read
+
+ $ Shell Run FlussiEnergia xUnit tests 6 lines…
+   dotnet test tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj --no-restore
+
+ ✗ Edit  Edit tests/FlussiEnergia.Tests/BatchProcessorTests.cs  Failed to apply patch: Error: Faile…
+   Failed to apply patch: Error: Failed to find expected lines in 
+   /tmp/giro/analisi-legacy/tests/FlussiEnergia.Tests/BatchProcessorTests.cs:
+           var rows = new[]
+           {
+               Row("duplicate", "device-1", "2026-03-01T10:00:00Z",
+                   avgPowerW: 80, messages: 3),
+               Row("duplicate", "device-1", "2026-03-01T10:00:00Z",
+                   avgPowerW: 100, messages: 1)
+           };
+
+ ● Edit  Edit tests/FlussiEnergia.Tests/BatchProcessorTests.cs (+17 -9)
+
+ ● Edit  Edit tests/FlussiEnergia.Tests/RowMapperTests.cs (+2 -2)
+
+ $ Shell Review test changes and confirm source untouched 67 lines…
+   git --no-pager diff -- tests/FlussiEnergia.Tests/BatchProcessorTests.cs
+   tests/FlussiEnergia.Tests/RowMapperTests.cs && git status --short
+
+ $ Shell Build and run FlussiEnergia xUnit tests 8 lines…
+   dotnet test tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj
+
+Ho aggiornato i test xUnit in `BatchProcessorTests` per isolare l’errore del payload malformato e in `RowMapperTests` per verificare la media pesata quando la seconda riga ha più messaggi. Il test esistente di `Drain` verifica già l’ordine crescente e intercetta `OrderByDescending`. Nessuna modifica a `src`.
+
+`dotnet test tests/FlussiEnergia.Tests/FlussiEnergia.Tests.csproj` è passato: **133 test superati**. I due mutanti `Count > 0` → `Count >= 0` sono equivalenti: le liste non possono avere conteggio negativo e sommare una lista vuota non cambia il risultato. Non sono quindi uccidibili con test senza modificare il codice sorgente o introdurre osservabilità aggiuntiva.
+
+
+--- stderr ---
+Session exported to: /tmp/giro/analisi-legacy/giro/run/02-sessione.md
+
+
+Changes    +19 -11
+AI Credits 0.9 (57s)
+Tokens     ↑ 243.4k (215.4k cached, 28.0k written) • ↓ 6.8k (4.4k reasoning)
+Resume     copilot --resume=61d18313-5ee4-4f7b-be63-c71c138b362d

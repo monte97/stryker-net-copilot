@@ -1,0 +1,10 @@
+Stryker.NET ha lasciato vivi questi mutanti nel progetto src/FlussiEnergia:
+
+- BatchProcessor.cs riga 43: String mutation. Codice: `stats.Errors.Add(error ?? "errore sconosciuto");` diventa `""` (NoCoverage)
+- RowMapper.cs riga 53: Arithmetic mutation. Codice: `? (int)Math.Round((m.AvgPowerW.Value * (decimal)m.Messages + r.AvgPowerW.Value * (decimal)r.Messages) / (m.Messages + r.Messages), MidpointRounding.AwayFromZero)` diventa `r.AvgPowerW.Value / (decimal)r.Messages` (Survived)
+- WindowCalc.cs riga 50: Equality mutation. Codice: `if (energy.Count > 0)` diventa `energy.Count >= 0` (Survived)
+- WindowCalc.cs riga 61: Equality mutation. Codice: `if (power.Count > 0)` diventa `power.Count >= 0` (Survived)
+- WindowCalc.cs riga 89: Linq method mutation (OrderBy() to OrderByDescending()). Codice: `return closed.Select(kv => kv.Value)` diventa `closed.Select(kv => kv.Value) .OrderByDescending` (Survived)
+
+Scrivi o modifica i test in tests/FlussiEnergia.Tests per ucciderli, usando xUnit.
+Non modificare il codice in src. Verifica che i test compilino e passino con dotnet test.
