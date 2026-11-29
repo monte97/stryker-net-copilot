@@ -84,7 +84,7 @@ def copilot(prompt, tag):
 def controlli(base, tag):
     sh(["git", "add", "-N", "--", "tests"])  # i file nuovi entrano nel diff
     t = sh(["dotnet", "test", "--nologo"], log=OUT / f"{tag}-dotnet-test.txt")
-    passati = re.findall(r"Passed:\s+(\d+)", t.stdout)
+    passati = re.findall(r"(?:Passed|Superati):\s+(\d+)", t.stdout)  # dotnet test in inglese o in italiano
     src = git("status", "--porcelain", "--", "src").strip()
     if src:
         (OUT / f"{tag}-diff-src.txt").write_text(git("diff", "--", "src"))

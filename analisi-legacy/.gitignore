@@ -2,3 +2,4 @@ bin/
 obj/
 TestResults/
 StrykerOutput/
+__pycache__/
