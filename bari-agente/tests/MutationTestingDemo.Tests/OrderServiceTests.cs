@@ -166,4 +166,24 @@ public class OrderServiceTests
         Assert.Equal(1000.01m, result.Total);
         Assert.Equal(OrderStatus.RequiresReview, result.Status);
     }
+
+    // Regola 5 (AGENTS.md): un ordine con totale non positivo va in revisione.
+    [Fact]
+    public void ZeroTotalOrder_ShouldRequireReview()
+    {
+        var order = new Order
+        {
+            Customer = new Customer { Name = "Mario Rossi", IsVip = true, LoyaltyYears = 0 },
+            Items = new List<OrderItem>
+            {
+                new() { ProductName = "Omaggio", UnitPrice = 0m, Quantity = 1 }
+            }
+        };
+
+        var result = _sut.ProcessOrder(order);
+
+        // VIP: spedizione gratuita, quindi totale 0
+        Assert.Equal(0m, result.Total);
+        Assert.Equal(OrderStatus.RequiresReview, result.Status);
+    }
 }
